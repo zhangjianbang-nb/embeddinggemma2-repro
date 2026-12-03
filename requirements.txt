@@ -1,0 +1,8 @@
+torch>=2.0
+numpy>=1.24
+Pillow>=10.0
+safetensors>=0.4
+
+# Optional: AutoTokenizer and Hugging Face teacher support.
+# The official checkpoint was released with transformers 5.18.0.dev0.
+# transformers>=4.50
