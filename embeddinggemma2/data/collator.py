@@ -281,14 +281,25 @@ class MultimodalCollator:
     ):
         sequences = []
         media = _SideMedia()
+        has_media = []
         for text, task, sample, cursor in zip(texts, tasks, samples, cursors):
             ids, side = self._expand_side(text, task, target, sample.title, sample, cursor)
             sequences.append(ids)
             media.images.extend(side.images)
             media.audio.extend(side.audio)
             media.videos.extend(side.videos)
+            has_media.append(bool(side.images or side.audio or side.videos))
 
         max_len = min(max(len(s) for s in sequences), self.max_length)
+        # Truncating a media-bearing sequence would drop soft-token slots while
+        # still feeding the full media tensor to the model.  Fail loudly instead
+        # of letting ``masked_scatter`` report a confusing size mismatch.
+        for seq, has in zip(sequences, has_media):
+            if has and len(seq) > max_len:
+                raise ValueError(
+                    f"multimodal sequence length {len(seq)} exceeds max_length "
+                    f"{max_len}; raise max_length or reduce media tokens"
+                )
         ids = torch.full(
             (len(sequences), max_len), self.tokenizer.pad_token_id or 0, dtype=torch.long
         )
@@ -300,20 +311,33 @@ class MultimodalCollator:
 
         return ids, mask, media
 
-    def __call__(self, batch: Sequence[MultimodalSample]) -> Dict[str, torch.Tensor]:
+    def __call__(
+        self,
+        batch: Sequence[MultimodalSample],
+        query_task: Optional[str] = None,
+        positive_task: Optional[str] = None,
+    ) -> Dict[str, torch.Tensor]:
+        """Collate a batch.
+
+        Task overrides are passed per call rather than stored on the collator,
+        so concurrent inference requests cannot race on shared mutable state.
+        """
+
+        query_task = self.query_task if query_task is None else query_task
+        positive_task = self.positive_task if positive_task is None else positive_task
         cursors = [
             {"image": 0, "audio": 0, "video": 0} for _ in batch
         ]
         q_ids, q_mask, q_media = self._encode_batch_side(
             [s.query for s in batch],
-            [s.query_task or self.query_task for s in batch],
+            [s.query_task or query_task for s in batch],
             False,
             batch,
             cursors,
         )
         p_ids, p_mask, p_media = self._encode_batch_side(
             [s.positive for s in batch],
-            [s.positive_task or self.positive_task for s in batch],
+            [s.positive_task or positive_task for s in batch],
             True,
             batch,
             cursors,
@@ -350,7 +374,7 @@ class MultimodalCollator:
         counts = [len(g) for g in groups]
         if max(counts, default=0) > 0:
             flat = [
-                _format(text, s.positive_task or self.positive_task, True, s.title)
+                _format(text, s.positive_task or positive_task, True, s.title)
                 for s, group in zip(batch, groups)
                 for text in group
             ]

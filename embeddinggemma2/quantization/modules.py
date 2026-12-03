@@ -66,6 +66,17 @@ class QuantizedLinear(nn.Module):
     Supported schemes: ``q4_0`` (per-block int4), ``q4_c`` (per-channel int4),
     ``int8`` (per-channel int8) and ``w8a8`` (int8 weights + dynamic int8
     activations).
+
+    Two execution paths keep peak memory bounded:
+
+    * by default the weight is dequantized one row-chunk at a time, so the
+      full float weight is never materialised;
+    * for int8 weights with int8 activations the layer uses the integer GEMM
+      ``torch._int_mm`` (CPU/CUDA/MPS), which is both faster and exact in the
+      integer accumulation.
+
+    ``cache_dequantized=True`` restores the old "dequantize once, reuse"
+    behaviour when latency matters more than memory.
     """
 
     def __init__(
@@ -74,6 +85,8 @@ class QuantizedLinear(nn.Module):
         scheme: str = "q4_c",
         block_size: int = 32,
         act_bits: int = 0,
+        chunk_bytes: int = 16 * 1024 * 1024,
+        cache_dequantized: bool = False,
     ):
         super().__init__()
         self.in_features = linear.in_features
@@ -81,8 +94,11 @@ class QuantizedLinear(nn.Module):
         self.scheme = scheme
         self.block_size = block_size
         self.act_bits = act_bits
+        self.chunk_bytes = int(chunk_bytes)
+        self.cache_dequantized = bool(cache_dequantized)
         self.bias = linear.bias
         self._dequantized: Optional[torch.Tensor] = None
+        self._codes_t: Optional[torch.Tensor] = None
 
         weight = linear.weight.detach().float()
         if scheme == "q4_0":
@@ -116,8 +132,9 @@ class QuantizedLinear(nn.Module):
             raise ValueError(f"unknown quantization scheme: {scheme}")
 
     def _apply(self, fn, recurse=True):
-        # Invalidate the float cache when the module moves devices/dtypes.
+        # Invalidate caches when the module moves devices/dtypes.
         self._dequantized = None
+        self._codes_t = None
         return super()._apply(fn, recurse)
 
     def dequantized_weight(self) -> torch.Tensor:
@@ -142,13 +159,84 @@ class QuantizedLinear(nn.Module):
         self._dequantized = weight
         return weight
 
+    def _dequantize_rows(self, start: int, stop: int) -> torch.Tensor:
+        """Dequantize rows ``[start, stop)`` of the weight matrix."""
+
+        rows = stop - start
+        if self.scheme == "q4_0":
+            from .core import unpack_int4
+
+            codes = unpack_int4(self.packed[start:stop], torch.float32)
+            nblocks = int(self.scales.shape[-1])
+            blocks = codes.reshape(rows, nblocks, self.block_size)
+            values = blocks * self.scales[start:stop].float().unsqueeze(-1)
+            return values.reshape(rows, -1)[:, : self.in_features]
+        return self.codes[start:stop].float() * self.scales[start:stop].float()[:, None]
+
+    def _chunk_rows(self) -> int:
+        # One float32 row costs ``in_features * 4`` bytes; keep each chunk
+        # within ``chunk_bytes`` and always make progress.
+        row_bytes = max(1, self.in_features * 4)
+        return max(1, min(self.out_features, self.chunk_bytes // row_bytes))
+
+    def _forward_chunked(self, x: torch.Tensor) -> torch.Tensor:
+        rows = self._chunk_rows()
+        pieces = []
+        for start in range(0, self.out_features, rows):
+            stop = min(start + rows, self.out_features)
+            weight = self._dequantize_rows(start, stop).to(x.dtype)
+            pieces.append(F.linear(x, weight, None))
+        return torch.cat(pieces, dim=-1) if len(pieces) > 1 else pieces[0]
+
+    def _int8_fastpath_available(self, x: torch.Tensor) -> bool:
+        if self.scheme not in ("int8", "w8a8") or self.act_bits != 8:
+            return False
+        if not hasattr(torch, "_int_mm"):
+            return False
+        if x.device.type not in ("cpu", "cuda", "mps"):
+            return False
+        if self.in_features % 8 != 0:
+            return False
+        return x.dtype in (torch.float32, torch.float16, torch.bfloat16)
+
+    def _forward_int8(self, x: torch.Tensor) -> torch.Tensor:
+        shape = x.shape
+        flat = x.reshape(-1, self.in_features)
+        scale = flat.abs().amax(dim=-1, keepdim=True).clamp(min=1e-8) / 127.0
+        codes = torch.clamp(torch.round(flat / scale), -127, 127).to(torch.int8)
+        if self._codes_t is None or self._codes_t.device != self.codes.device:
+            self._codes_t = self.codes.t().contiguous()
+        # Integer GEMM: int32 accumulation is exact, then the two per-token /
+        # per-channel scales are applied in float.
+        accum = torch._int_mm(codes, self._codes_t)
+        out = accum.float() * scale * self.scales.float()[None, :]
+        out = out.to(x.dtype)
+        if self.bias is not None:
+            out = out + self.bias.to(out.dtype)
+        return out.reshape(*shape[:-1], self.out_features)
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self._int8_fastpath_available(x):
+            try:
+                return self._forward_int8(x)
+            except (RuntimeError, NotImplementedError):
+                pass  # fall through to the portable path
         if self.act_bits:
             x = fake_quant_activation_int8(x)
-        return F.linear(x, self.dequantized_weight().to(x.dtype), self.bias)
+        if self.cache_dequantized:
+            weight = self.dequantized_weight().to(x.dtype)
+            return F.linear(x, weight, self.bias)
+        out = self._forward_chunked(x)
+        if self.bias is not None:
+            out = out + self.bias.to(out.dtype)
+        return out
 
     def packed_bytes(self) -> int:
-        total = sum(b.numel() * b.element_size() for b in self.buffers())
+        total = 0
+        for name, buffer in self._buffers.items():
+            if buffer is None or name == "codes_t":
+                continue
+            total += buffer.numel() * buffer.element_size()
         if self.bias is not None:
             total += self.bias.numel() * self.bias.element_size()
         return total
@@ -262,7 +350,11 @@ def convert_to_quantized(
         stats["backbone"] = replace_linears(
             model.language_model,
             lambda name, _: True,
-            lambda linear: QuantizedLinear(linear, scheme=backbone_scheme),
+            lambda linear: QuantizedLinear(
+                linear,
+                scheme=backbone_scheme,
+                act_bits=8 if backbone_scheme == "w8a8" else 0,
+            ),
         )
 
     if getattr(model, "vision_tower", None) is not None:

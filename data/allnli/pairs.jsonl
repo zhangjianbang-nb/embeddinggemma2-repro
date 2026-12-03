@@ -1,0 +1,640 @@
+{"split": "train", "anchor": "Two women are embracing while holding to go packages.", "positive": "Two woman are holding packages."}
+{"split": "train", "anchor": "Two young children in blue jerseys, one with the number 9 and one with the number 2 are standing on wooden steps in a bathroom and washing their hands in a sink.", "positive": "Two kids in numbered jerseys wash their hands."}
+{"split": "train", "anchor": "A man selling donuts to a customer during a world exhibition event held in the city of Angeles", "positive": "A man selling donuts to a customer."}
+{"split": "train", "anchor": "Two young boys of opposing teams play football, while wearing full protection uniforms and helmets.", "positive": "boys play football"}
+{"split": "train", "anchor": "A man in a blue shirt standing in front of a garage-like structure painted with geometric designs.", "positive": "A man is wearing a blue shirt"}
+{"split": "train", "anchor": "Under a blue sky with white clouds, a child reaches up to touch the propeller of a plane standing parked on a field of grass.", "positive": "A child is reaching to touch the propeller of a plane."}
+{"split": "train", "anchor": "A woman is doing a cartwheel while wearing a bikini in the sand next to the beach.", "positive": "A woman is doing a cartwheel."}
+{"split": "train", "anchor": "Two men on bicycles competing in a race.", "positive": "People are riding bikes."}
+{"split": "train", "anchor": "A young boy in a field of flowers carrying a ball", "positive": "boy in field"}
+{"split": "train", "anchor": "A senior is waiting at the window of a restaurant that serves sandwiches.", "positive": "A person waits to be served his food."}
+{"split": "train", "anchor": "Man in a black suit, white shirt and black bowtie playing an instrument with the rest of his symphony surrounding him.", "positive": "A person in a suit"}
+{"split": "train", "anchor": "Two women having drinks and smoking cigarettes at the bar.", "positive": "Two women are at a bar."}
+{"split": "train", "anchor": "Two doctors perform surgery on patient.", "positive": "Doctors are performing surgery."}
+{"split": "train", "anchor": "A white dog with long hair jumps to catch a red and green toy.", "positive": "An animal is jumping to catch an object."}
+{"split": "train", "anchor": "Kids are on a amusement ride.", "positive": "Kids ride an amusement ride."}
+{"split": "train", "anchor": "A man in a black shirt is playing golf outside.", "positive": "The man wearing the black shirt plays a game of golf."}
+{"split": "train", "anchor": "A older gentleman finds it humorous that he is getting his picture taken while doing his laundry.", "positive": "a guy laughs while doing laundry"}
+{"split": "train", "anchor": "An Indian woman is washing and cleaning dirty laundry at a lake and in the background is a kid who appears to have jumped into the lake.", "positive": "An Indian woman is doing her laundry in a lake."}
+{"split": "train", "anchor": "A man in a green jersey and rollerskates stumbles as a man in a black jersey appears to collide with him.", "positive": "The man stumbles stumbles in rollerskates."}
+{"split": "train", "anchor": "A group of onlookers glance at a person doing a strange trick on her head.", "positive": "People watch another person do a trick."}
+{"split": "train", "anchor": "A taxi SUV drives past an urban construction site, as a man walks down the street in the other direction.", "positive": "An SUV and a man are going in opposite directions."}
+{"split": "train", "anchor": "People wearing red shirts are standing in a large pool of water as it splashes over and around them.", "positive": "A person in a shirt"}
+{"split": "train", "anchor": "A man in a white t-shirt takes a picture in the middle of the street with two public buses in the background.", "positive": "A man is wearing a white shirt"}
+{"split": "train", "anchor": "A shirtless man is singing into a microphone while a woman next to him plays an accordion.", "positive": "A man is singing into a microphone."}
+{"split": "train", "anchor": "Women and children sitting outside in the shade while a group of younger children sitting inside in the shade.", "positive": "The woman and kids and sitting down."}
+{"split": "train", "anchor": "A pregnant lady singing on stage while holding a flag behind her.", "positive": "A woman is making music."}
+{"split": "train", "anchor": "The two farmers are working on a piece of John Deere equipment.", "positive": "Men are working on John Deere equipment"}
+{"split": "train", "anchor": "The two farmers are working on a piece of John Deere equipment.", "positive": "John Deere equipment is being worked on by two farmers"}
+{"split": "train", "anchor": "A little boy in a blue shirt holding a toy.", "positive": "Boy dressed in blue holds a toy."}
+{"split": "train", "anchor": "A woman is writing something on a post-it note which is hanging on a bulletin board with a lot of other post-it notes.", "positive": "The woman is writing a note."}
+{"split": "train", "anchor": "A baby at the end of a slip and slide at a party", "positive": "The baby is wet."}
+{"split": "train", "anchor": "A baby at the end of a slip and slide at a party", "positive": "There is a party"}
+{"split": "train", "anchor": "A girl swings high in the air.", "positive": "A girl is on a swing"}
+{"split": "train", "anchor": "A view of the back of a woman having a beverage.", "positive": "woman has a drink"}
+{"split": "train", "anchor": "A lady sitting on a bench that is against a building and under a poster of a man in a uniform waving.", "positive": "A person sitting"}
+{"split": "train", "anchor": "A man with a shopping cart is studying the shelves in a supermarket aisle.", "positive": "There is a man inside a supermarket."}
+{"split": "train", "anchor": "A man wearing sunglasses is sitting on the steps outside, reading a magazine.", "positive": "The man is sitting."}
+{"split": "train", "anchor": "A woman sitting outside weaving a long piece of red, white, and blue cloth.", "positive": "She is working with cloth"}
+{"split": "train", "anchor": "A person powerwashing stairs leading down to a pool.", "positive": "a person washes stairs"}
+{"split": "train", "anchor": "A person powerwashing stairs leading down to a pool.", "positive": "a worker cleans near the pool"}
+{"split": "train", "anchor": "A person rides his bicycle in the sand beside the ocean.", "positive": "A person is on a beach."}
+{"split": "train", "anchor": "Two black little boys hanging over an upside down bicycle, one examining the pedal.", "positive": "Children were looking at a bike."}
+{"split": "train", "anchor": "A brown a dog and a black dog in the edge of the ocean with a wave under them boats are on the water in the background.", "positive": "The dogs are swimming among the boats."}
+{"split": "train", "anchor": "A group of people prepare hot air balloons for takeoff.", "positive": "A group of people are outside."}
+{"split": "train", "anchor": "Men stand on steps leading out of a body of water", "positive": "Men are standing on some steps near some water."}
+{"split": "train", "anchor": "A long-beaked bird in mid-flight.", "positive": "A bird flying."}
+{"split": "train", "anchor": "A man in the middle east with a corn-on-the-cob cart selling corn.", "positive": "In the middle east, a man sells corn-on-the-cob from a cart."}
+{"split": "train", "anchor": "A man in a black shirt is playing a guitar.", "positive": "He is playing a song."}
+{"split": "train", "anchor": "A man in a black shirt is playing a guitar.", "positive": "The man is wearing black."}
+{"split": "train", "anchor": "Colorfully dressed people walk down the center of the road, with onlookers behind a barricade.", "positive": "A group of people walking down a road."}
+{"split": "train", "anchor": "A woman is talking on the phone while standing next to a dog.", "positive": "A woman is on the phone."}
+{"split": "train", "anchor": "Three young boys one is holding a camera and another is holding a green toy all are wearing t-shirt and smiling.", "positive": "The young boy has a camera."}
+{"split": "train", "anchor": "5 women sitting around a table doing some crafts.", "positive": "Five women sit at a table."}
+{"split": "train", "anchor": "Street performer with bowler hat and high boots performs outside.", "positive": "The person is performing."}
+{"split": "train", "anchor": "A young boy playing in the grass.", "positive": "There is a child in the grass."}
+{"split": "train", "anchor": "Two men playing baseball with the one in the black and red jersey running toward base.", "positive": "There is a baseball game going on."}
+{"split": "train", "anchor": "A man and a woman are looking at produce on display.", "positive": "A man and woman are looking at produce."}
+{"split": "train", "anchor": "People are throwing tomatoes at each other.", "positive": "The people are having a food fight."}
+{"split": "train", "anchor": "People standing in line of a beer and curry line.", "positive": "People standing in line"}
+{"split": "train", "anchor": "A man and a woman are talking in a park", "positive": "A pair of people are talking outdoors."}
+{"split": "train", "anchor": "A small ice cream stand with two people standing near it.", "positive": "Two people standing outside an ice cream stand."}
+{"split": "train", "anchor": "Number 916 is hoping that he is going to win the race.", "positive": "A person is competing in a race."}
+{"split": "train", "anchor": "Girl plays with colorful letters on the floor.", "positive": "The girl is having fun learning her letters."}
+{"split": "train", "anchor": "Two men are cooking food together on the corner of the street.", "positive": "The men are making something to eat."}
+{"split": "train", "anchor": "A man wandering in the desert as the clouds roll in.", "positive": "A man wonders in the desert."}
+{"split": "train", "anchor": "A lady with bright orange hair walking in a crowd.", "positive": "A woman is near a group of people."}
+{"split": "train", "anchor": "A man running a marathon talks to his friend.", "positive": "There is a man running."}
+{"split": "train", "anchor": "A lot of people walking outside a row of shops with an older man with his hands in his pocket is closer to the camera.", "positive": "A lot of people walking outside a row of shops with a man with hands in his pockets."}
+{"split": "train", "anchor": "A barefooted adolescent boy in a yellow shirt reaching the top of a small skateboarding ramp.", "positive": "a boy is barefooted"}
+{"split": "train", "anchor": "A group of children enjoy their time on the beach.", "positive": "Children are at the beach."}
+{"split": "train", "anchor": "A small baby, possibly a newborn is being bathed by a person in blue scrubs wearing protective gloves.", "positive": "Someone is helping bathe the small baby."}
+{"split": "train", "anchor": "An asian woman sitting outside an outdoor market stall.", "positive": "A woman sits outdoors."}
+{"split": "train", "anchor": "An older gentleman enjoys a scenic stroll through the countryside.", "positive": "A man walks the countryside."}
+{"split": "train", "anchor": "A middle-aged man is sitting indian style outside holding a folded paper in his hands.", "positive": "A middle aged man is outdoors."}
+{"split": "train", "anchor": "Number 13 kicks a soccer ball towards the goal during children's soccer game.", "positive": "A player trying to score in a soccer game."}
+{"split": "train", "anchor": "A man sits in a chair on the sidewalk in front of a huge display of brightly colored artwork.", "positive": "A man sits in a chair on the sidewalk in front of a huge display of brightly colored artwork"}
+{"split": "train", "anchor": "A young child is jumping into the arms of a woman wearing a black swimming suit while in a pool.", "positive": "Child leaping into arms of a woman wearing swimsuit in a pool."}
+{"split": "train", "anchor": "A guy waxing a wooden floor with wax.", "positive": "a guy is waxing"}
+{"split": "train", "anchor": "This is the image of two Asian men squatting near a mop-pad.", "positive": "This picture is of two Asian men."}
+{"split": "train", "anchor": "This is the image of two Asian men squatting near a mop-pad.", "positive": "Two young asian men are squatting."}
+{"split": "train", "anchor": "A man uses a projector to give a presentation.", "positive": "A man is giving a presentation."}
+{"split": "train", "anchor": "A young barefoot girl in a pink dress is jumping outside.", "positive": "A child is playing."}
+{"split": "train", "anchor": "Four guys with guns and army gear.", "positive": "The guys have guns."}
+{"split": "train", "anchor": "A man is a safety suit walking outside while another man in a dark suit walks into a building.", "positive": "There are two men walking outside."}
+{"split": "train", "anchor": "A man is a safety suit walking outside while another man in a dark suit walks into a building.", "positive": "Men are walking  in different directions."}
+{"split": "train", "anchor": "A man poses for a photo in front of a Chinese building by jumping.", "positive": "The man is prepared for his photo."}
+{"split": "train", "anchor": "A couple bows their head as a man in a decorative robe reads from a scroll in Asia with a black late model station wagon in the background.", "positive": "A black late model station wagon is in the background."}
+{"split": "train", "anchor": "A couple bows their head as a man in a decorative robe reads from a scroll in Asia with a black late model station wagon in the background.", "positive": "A light black late model station wagon is in the background."}
+{"split": "train", "anchor": "A boy looks surly as his father looks at the camera.", "positive": "a boy looks at his farther"}
+{"split": "train", "anchor": "A boy in red slides down an inflatable ride.", "positive": "A boy is playing on an inflatable ride."}
+{"split": "train", "anchor": "A man is reading a newspaper in a car dealership.", "positive": "A man is at a car dealership."}
+{"split": "train", "anchor": "A carefully balanced male stands on one foot near a clean ocean beach area.", "positive": "A man is ouside near the beach."}
+{"split": "train", "anchor": "A man wearing a white shirt is playing the drums.", "positive": "A man is playing a musical instrument."}
+{"split": "train", "anchor": "Three women in dress suits walk by a building.", "positive": "Three women are traveling by foot."}
+{"split": "train", "anchor": "two people are waiting for a train at a station.", "positive": "They expect a train to arrive eventually."}
+{"split": "train", "anchor": "A man in a black shirt is smiling at a woman in a black shirt what a tattoo and a eye brow ring.", "positive": "A man is smiling at a woman."}
+{"split": "train", "anchor": "A goalie in white runs for an approaching ball while the opponent in red who kicked it waits.", "positive": "A person wearing white is running towards a ball that was kicked from another person."}
+{"split": "train", "anchor": "Two men sitting on a subway are reading, with coats and scarves on, but have seemed to have lost their pants.", "positive": "There are people on the subway."}
+{"split": "train", "anchor": "kids drawing something on paper", "positive": "There are kids drawing."}
+{"split": "train", "anchor": "A young woman is singing into a microphone.", "positive": "The woman is singing."}
+{"split": "train", "anchor": "Three elephants, each carrying a group of people, walking through the water.", "positive": "Three elephants carry people through the water."}
+{"split": "train", "anchor": "A diver is swimming with a turtle.", "positive": "A turtle has a diver swimming with it."}
+{"split": "train", "anchor": "A man with a beard skateboarding and a boy with a blue and black backpack riding a green bike in the background.", "positive": "There is a man and a boy outside."}
+{"split": "train", "anchor": "A young boy reaches for and touches the propeller of a vintage aircraft.", "positive": "A young boy and an airplane."}
+{"split": "train", "anchor": "Indian people dressed in magnificent bright colors conduct a ritual.", "positive": "Indian people having a ritual"}
+{"split": "train", "anchor": "Two little girls ride an inflatable dinghy down a purple water slide.", "positive": "Two girls on a water slide."}
+{"split": "train", "anchor": "A restaurant front line, with a warmer in the front and a person in a red Coca Cola shirt cooking.", "positive": "A person is wearing a Coca Cola shirt."}
+{"split": "train", "anchor": "A woman walks by a brick building that's covered with graffiti.", "positive": "A woman is outside."}
+{"split": "train", "anchor": "Young girl with dark hair facing camera and holding a paper bag while wearing an orange shirt and multicolored butterfly wings.", "positive": "A young girl faces the camera."}
+{"split": "train", "anchor": "A boy in overalls blows bubbles.", "positive": "A boy is blowing bubbles."}
+{"split": "train", "anchor": "Two children playing on the floor with toy trains.", "positive": "The children played on the floor."}
+{"split": "train", "anchor": "Three men in a science lab watch one of them hold a burning object, one man on the side is reaching for the ground.", "positive": "Three men are in a laboratory doing a scientific study."}
+{"split": "train", "anchor": "A white dog is chasing a stuffed animal being pulled on a string.", "positive": "the animal is running"}
+{"split": "train", "anchor": "Two female workers sit on some steps during work.", "positive": "Two friends sitting on step at their job."}
+{"split": "train", "anchor": "Two female workers sit on some steps during work.", "positive": "Two women sitting on steps at their job."}
+{"split": "train", "anchor": "A man in a blue shirt, jumping down a hill in a park.", "positive": "A man is down a park"}
+{"split": "train", "anchor": "A man in a blue shirt, jumping down a hill in a park.", "positive": "a man is wearing blue"}
+{"split": "train", "anchor": "Two boys stand in an ocean as the sun sets.", "positive": "Boys are standing"}
+{"split": "train", "anchor": "Four girls are dancing in matching outfits at a street festival.", "positive": "The four girls are attending the street festival."}
+{"split": "train", "anchor": "A small group of children are standing in a classroom and one of them has a foot in a trashcan, which also has a rope leading out of it.", "positive": "There is a child with their foot in a garbage can near some other kids in a classroom."}
+{"split": "train", "anchor": "A child is looking out of a door.", "positive": "There is a door."}
+{"split": "train", "anchor": "A boy in a baseball cap jumps over a flight of stairs.", "positive": "A boy jumping through the air."}
+{"split": "train", "anchor": "A man is sitting in on the side of the street with brass pots.", "positive": "A man is sitting."}
+{"split": "train", "anchor": "A man in a blue windbreaker jacket, laying face down on a park bench, with a liquor bottle nestled by one of the bench's legs.", "positive": "A man lays face down on a park bench."}
+{"split": "train", "anchor": "A woman is using clothespins to hang up laundry outside on a laundry line.", "positive": "A woman is taking care of her laundry."}
+{"split": "train", "anchor": "A dog reaches to catch a ball with its mouth.", "positive": "The dog is playing with a ball."}
+{"split": "train", "anchor": "A young boy is sitting in a green tunnel", "positive": "The boy is sitting"}
+{"split": "train", "anchor": "The little boy is jumping into a puddle on the street.", "positive": "The boy is outside."}
+{"split": "train", "anchor": "Four young men sit on the floor close to a television that is showing Elmo from Sesame Street.", "positive": "Four males are sitting indoors."}
+{"split": "train", "anchor": "Dinner and decisions, with the crew.", "positive": "the crew was having dinner"}
+{"split": "train", "anchor": "Woman wearing a white donkey costume while talking to a man.", "positive": "A woman is wearing strange clothing."}
+{"split": "train", "anchor": "A boy and a girl in jackets gaze in a clothing store window.", "positive": "Two kids are looking in a store window."}
+{"split": "train", "anchor": "People dressed in costumes walking down a street.", "positive": "Humans wearing clothes on the street."}
+{"split": "train", "anchor": "A person in a blue plaid shirt is writing on a chalkboard.", "positive": "The person is writing on the chalk board."}
+{"split": "train", "anchor": "This mother and her daughter and granddaughter are having car trouble, and the poor little girl looks hot out in the heat.", "positive": "The car that belongs to the family is having issues."}
+{"split": "train", "anchor": "A large group of people are gathered outside of a brick building lit with spotlights.", "positive": "The building is brick."}
+{"split": "train", "anchor": "A man plays the french horn as his pianist plays the supporting melody on stage.", "positive": "Two people are playing an instruments on stage."}
+{"split": "train", "anchor": "A man with a white towel wrapped around the lower part of his face and neck.", "positive": "The man is covering his neck"}
+{"split": "train", "anchor": "Man walking with tall buildings with reflections behind him.", "positive": "The man was walking."}
+{"split": "train", "anchor": "Excited children pass their parents on their way from the parking lot.", "positive": "Children go past their parents."}
+{"split": "train", "anchor": "Excited children pass their parents on their way from the parking lot.", "positive": "Children run past their parents."}
+{"split": "train", "anchor": "Two boys are holding red kites with water in the background.", "positive": "Persons are involved in outdoor recreation."}
+{"split": "train", "anchor": "Dog herding cows", "positive": "Animals are near each other."}
+{"split": "train", "anchor": "Men and women walking down a sidewalk next to a garden.", "positive": "They are walking by the garden."}
+{"split": "train", "anchor": "a man is swimming inside of a pool", "positive": "there is a man in a pool."}
+{"split": "train", "anchor": "A hispanic fruit market with many different fruits and vegetables in view on a city street with a man passing the store dressed in dark pants and a hoodie.", "positive": "A fruit market is selling vegetables"}
+{"split": "train", "anchor": "A hispanic fruit market with many different fruits and vegetables in view on a city street with a man passing the store dressed in dark pants and a hoodie.", "positive": "A fruit market and a man"}
+{"split": "train", "anchor": "A black and brown dog walks in the shallows of a large body of water.", "positive": "The dog is in the water."}
+{"split": "train", "anchor": "A man jumping sideways in the ocean.", "positive": "A man jumps in the ocean."}
+{"split": "train", "anchor": "A woman with a bright red umbrella is jumping high in the air, she has on a knit hat and black shirt and colorful boots.", "positive": "A woman in black is jumping in the air with a red umbrella."}
+{"split": "train", "anchor": "A teenage girl in winter clothes slides down a decline in a red sled.", "positive": "A girl is by herself on a sled."}
+{"split": "train", "anchor": "A teenage girl in winter clothes slides down a decline in a red sled.", "positive": "A girl is sliding on a red sled."}
+{"split": "train", "anchor": "Three men with blue jerseys try to score a goal in soccer against the other team in white jerseys and their goalie in green.", "positive": "The men are playing soccer."}
+{"split": "train", "anchor": "A dog leaps into the air in a grassy field surrounded by trees.", "positive": "A dog is in a grassy field filled with trees."}
+{"split": "train", "anchor": "A man with a large power drill standing next to his daughter with a vacuum cleaner hose.", "positive": "A man holding a drill stands next to a girl holding a vacuum hose."}
+{"split": "train", "anchor": "Three girls are standing together in a room, one is listening, one is writing on a wall and the third is talking to them.", "positive": "The girls are indoors."}
+{"split": "train", "anchor": "Three children dressed in winter clothes are walking through the woods while pushing cargo along.", "positive": "Three children are dressed in warm winter clothes."}
+{"split": "train", "anchor": "Three children dressed in winter clothes are walking through the woods while pushing cargo along.", "positive": "Three children are dressed in winter clothes."}
+{"split": "train", "anchor": "A man is sitting outside wearing blue pants.", "positive": "There is a person wearing pants."}
+{"split": "train", "anchor": "A woman is looking into a mirror, brushing her hair.", "positive": "A woman is brushing her hair."}
+{"split": "train", "anchor": "Two players are on a wet field and one is on the ground.", "positive": "There are people in a field."}
+{"split": "train", "anchor": "Two players are on a wet field and one is on the ground.", "positive": "There are only two people in the field."}
+{"split": "train", "anchor": "A little baby with dirty fingers and smudges on her face points to her blue eye.", "positive": "The baby is dirty."}
+{"split": "train", "anchor": "A couple sitting in white lawn chairs are smiling at the camera.", "positive": "Two people are posing for a photograph."}
+{"split": "train", "anchor": "Five people are sitting on horses at a rodeo.", "positive": "A group of people are sitting on horses."}
+{"split": "train", "anchor": "Nine women in white robes with hoods walk on plush, green grass.", "positive": "The women each have one head."}
+{"split": "train", "anchor": "A man in a blue shirt is in a lab looking into a microscope.", "positive": "A man looking into a microscope in a lab"}
+{"split": "train", "anchor": "An indian man walks past a temple on his way to pray.", "positive": "A man is heading to his house of worship."}
+{"split": "train", "anchor": "An indian man walks past a temple on his way to pray.", "positive": "An indian is on his way to worship."}
+{"split": "train", "anchor": "Masked actors perform traditional Japanese theater.", "positive": "There are multiple people present."}
+{"split": "train", "anchor": "A man in a green Celtic sleeveless jersey shirt and short stone washed jean shorts sitting and eating.", "positive": "The man is having a meal."}
+{"split": "train", "anchor": "A middle-aged man's shaving his beard in a room with white walls which does n't look like a bathroom.", "positive": "a man is shaving"}
+{"split": "train", "anchor": "Young man walking dog", "positive": "The man is with his dog."}
+{"split": "train", "anchor": "A woman in a patterned shirt hands a plate of food to another woman in an apron, while two women work in the background.", "positive": "Several women collaborate to hand out food."}
+{"split": "train", "anchor": "a large house with three stories and 3 matching balconies, with one person standing on each balcony overlooking onlookers.", "positive": "The house has balconies."}
+{"split": "train", "anchor": "One woman with a dark coat on walking by herself in a city.", "positive": "The woman is outdoors."}
+{"split": "train", "anchor": "A man with a hat, boots, and brown pants, is playing the violin outside in front of a black structure.", "positive": "A man is playing the violin."}
+{"split": "train", "anchor": "Two people embrace on the end of a dock.", "positive": "Two people are near the water."}
+{"split": "train", "anchor": "Two kids are standing in the ocean hugging each other.", "positive": "Two kids are outdoors."}
+{"split": "train", "anchor": "A crowd of people are watching hot air balloons inflate.", "positive": "People watching hot air balloons inflating."}
+{"split": "train", "anchor": "A little girl with a hat sits between a woman's feet in the sand in front of a pair of colorful tents.", "positive": "The girl is wearing a hat."}
+{"split": "train", "anchor": "A dog licks his nose.", "positive": "A dog is licking his nose."}
+{"split": "train", "anchor": "A man and women are dancing together on the street.", "positive": "A man and woman are dancing together."}
+{"split": "train", "anchor": "A brown dog is laying on his side on a beige carpet, with a green object in the foreground.", "positive": "A brown dog is laying on the carpet with a green thing next to it."}
+{"split": "train", "anchor": "A girl with brown hair and a brown shirt is building a gingerbread house.", "positive": "The girl has brown hair."}
+{"split": "train", "anchor": "A black dog in front of a waterfall.", "positive": "A dog is in front of a waterfall."}
+{"split": "train", "anchor": "A girl in a striped black and white sweater holds on to her friend who is bent over wearing a hooded black sweater and torn blue jeans.", "positive": "The girl is touching her friend."}
+{"split": "train", "anchor": "Two girls with long brown hair sit on the floor with a view from the window behind them showing a town.", "positive": "Two girls with long brown hair sit on the floor"}
+{"split": "train", "anchor": "Man in a military outfit handing something in a plastic bag to a group of children outside near a brown building.", "positive": "A man is handing a plastic bag to a group of children."}
+{"split": "train", "anchor": "A man and a woman sit on a deck under a blue sky that is about to be overtaken by tumultuous clouds.", "positive": "There are many clouds in the blue sky."}
+{"split": "train", "anchor": "Two women stand on a beach and perform stretches or yoga together, facing towards the water and away from the camera.", "positive": "Two people are exercising outside."}
+{"split": "train", "anchor": "People in a grocery store crowd around to watch a Tv, except one man who walks toward the camera.", "positive": "There is a man walking towards a camera."}
+{"split": "train", "anchor": "A child holds a football and runs from other children.", "positive": "There is more than one child."}
+{"split": "train", "anchor": "A child holds a football and runs from other children.", "positive": "The children are playing football."}
+{"split": "train", "anchor": "A black man, wearing a cap, is sitting in a bus.", "positive": "A man is traveling on public transportation."}
+{"split": "train", "anchor": "A man is walking away from tents with the word Camden on them.", "positive": "The man is walking."}
+{"split": "train", "anchor": "Two women with badges are watching something.", "positive": "Two people are looking at something."}
+{"split": "train", "anchor": "A happy boy is jumping in front OD city fountain.", "positive": "There is a boy near a fountain."}
+{"split": "train", "anchor": "A boy walking away from two Camden tents with a group of people behind him.", "positive": "A person walking away from a tent"}
+{"split": "train", "anchor": "A man rides a kicking bull in a bullpen.", "positive": "The man is riding a bull."}
+{"split": "train", "anchor": "Two kids on a boat, one with a paddle, and the other on the edge wearing a life vest.", "positive": "A kid is wearing a life vest."}
+{"split": "train", "anchor": "Two basketball players in black and white outfits are standing on a basketball court, talking.", "positive": "The two basketball players are conversating."}
+{"split": "train", "anchor": "A man and a woman hug on a grassy hillside overlooking the countryside in the distance.", "positive": "The man and woman are outdoors."}
+{"split": "train", "anchor": "A man and a young boy are eating on a city sidewalk next to a cardboard box and a red shopping cart.", "positive": "a man eating with a young boy on a city sidewalk"}
+{"split": "train", "anchor": "A young blond girl dressed in pink is lying on the floor next to some brown dominoes.", "positive": "a girls lays next to dominos"}
+{"split": "train", "anchor": "A man is holding a both a sleeping toddler and a sleeping baby on his lap.", "positive": "A man holds two sleeping children."}
+{"split": "train", "anchor": "People on a concrete area taking pictures.", "positive": "people take pictures"}
+{"split": "train", "anchor": "Theses people is taking a picture of a pink pig lying on the ground.", "positive": "These people are photographing a pig on the ground."}
+{"split": "train", "anchor": "A blond woman shows her profile in front of a white luxury car.", "positive": "A woman shows her profile in front of a white luxury car."}
+{"split": "train", "anchor": "A musical group performing on a green carpet in front of small televisions.", "positive": "A group is playing a song near some TVs."}
+{"split": "train", "anchor": "Three workers are trimming down trees.", "positive": "There are three workers"}
+{"split": "train", "anchor": "A young girl plays with a neon-colored Slinky in a crowd of people on a street lined with flags.", "positive": "A girl is playing with a Slinky."}
+{"split": "train", "anchor": "A young man attempts to pole vault over a bar, barely inches away from it mid flight.", "positive": "A young man is pole vaulting."}
+{"split": "train", "anchor": "People sit around a circular bar.", "positive": "people sit at a bar"}
+{"split": "train", "anchor": "A woman is holding a sign that says honk to indict bush.", "positive": "The woman is touching the sign."}
+{"split": "train", "anchor": "Police officer with riot shield stands in front of crowd.", "positive": "A police officer stands in front of a crowd."}
+{"split": "train", "anchor": "A girl is using an apple laptop with her headphones in her ears.", "positive": "with headphones on the girl used a computer"}
+{"split": "train", "anchor": "A boy is standing at the edge of a wave with the sun setting or rising in the background.", "positive": "Child is outdoors."}
+{"split": "train", "anchor": "Several men in protective suits are rolling a man on a gurnee.", "positive": "A man is on a gurney"}
+{"split": "train", "anchor": "A construction worker is standing on a crane placing a large arm on top of a stature in progress.", "positive": "A person standing"}
+{"split": "train", "anchor": "Two Asian children, a boy and a girl, the girl looking squarely at the camera and the boy making a face.", "positive": "there are children near the camera"}
+{"split": "train", "anchor": "A man is jumping unto his filthy bed.", "positive": "The bed is dirty."}
+{"split": "train", "anchor": "A gentlemen dressed in a purple shirt with a red apron selling items to eat at a sport event held during the day in the summer time.", "positive": "There is a person and food."}
+{"split": "train", "anchor": "Multiple women are wearing middle eastern outfits of gold, blue, yellow and red and performing a dance.", "positive": "There are at least 2 women."}
+{"split": "train", "anchor": "a couple is walking down the sidewalk with their dog.", "positive": "A couple is outside with their dog."}
+{"split": "train", "anchor": "Young players engage in the sport of Water polo while others watch.", "positive": "People are watching and playing a water polo match."}
+{"split": "train", "anchor": "Young players engage in the sport of Water polo while others watch.", "positive": "Kids are enjoying a game of water polo."}
+{"split": "train", "anchor": "Sidewalk vendor dressed in white shirt brown pants sells grilled corn.", "positive": "There is a person in this picture"}
+{"split": "train", "anchor": "Taller runner in orange and smaller one in blue run side by side around track in crowded stadium.", "positive": "Two people are running together in the stadium."}
+{"split": "train", "anchor": "man grilling fish on barbecue", "positive": "The man is cooking fish."}
+{"split": "train", "anchor": "The quarterback of the UTEP football team is about to be tackled by a member of the Wisconsin defensive team.", "positive": "The quarterback is about to be tackled by the opposing team."}
+{"split": "train", "anchor": "A kid in a red and black coat is laying on his back in the snow with his arm in the air and a red sled is next to him.", "positive": "It is a cold day."}
+{"split": "train", "anchor": "A cyclist in neon yellow uniform rides past spectators behind a yellow banner reading \"Lotos.\"", "positive": "A cyclist is biking past spectators."}
+{"split": "train", "anchor": "Young man running towards a tennis court while another is waiting in the other side of the net.", "positive": "A young man is running."}
+{"split": "train", "anchor": "A white-haired man in a white shirt looks at information in an orange-red binder.", "positive": "The man looks at a binder."}
+{"split": "train", "anchor": "A group of people standing in the snow with a mountain in the background.", "positive": "People are outside."}
+{"split": "train", "anchor": "A group of Indian men clean a little girls shoe with a toothbrush and paste.", "positive": "A group of men are cleaning a shoe."}
+{"split": "train", "anchor": "A young woman seated at a table on what appears to be a backyard deck holds a toddler, giving him a toy or bottle of some sort, while smiling into the camera.", "positive": "A woman is playing with a toddler."}
+{"split": "train", "anchor": "Three men look on as two other men carve up a freshly barbecued hog in the backyard.", "positive": "There are men watching others prepare food"}
+{"split": "train", "anchor": "Three men look on as two other men carve up a freshly barbecued hog in the backyard.", "positive": "Others look while two men carve a babecued hog"}
+{"split": "train", "anchor": "A group is gathered outside holding flowers.", "positive": "Their hands are holding something"}
+{"split": "train", "anchor": "A woman is standing near the water, looks to be throwing something.", "positive": "A woman is close to the water."}
+{"split": "train", "anchor": "A little boy bowls in a carpeted hallway.", "positive": "A boy is bowling."}
+{"split": "train", "anchor": "A young blond woman with braided pigtails and wearing blue biking gear is bicycle racing along a dirt track.", "positive": "A young blond girl is riding a bike."}
+{"split": "train", "anchor": "A little boy wearing a blue stiped shirt has a party hat on his head and is playing in a puddle.", "positive": "The party boy is playing in a puddle."}
+{"split": "train", "anchor": "A girl in red dividing colored tabs.", "positive": "Girl in red dividing colored tabs."}
+{"split": "train", "anchor": "A young girl kisses a ring-bearing boy at a wedding.", "positive": "Two kids are dressed for a wedding."}
+{"split": "train", "anchor": "A man with black pants on walks by a wall with unique art painted on it.", "positive": "A man is near a structure."}
+{"split": "train", "anchor": "A girl in a pink tank top and her boyfriend sitting on stone steps.", "positive": "A girl is sitting on stone steps in a pink tank top with her boyfriend."}
+{"split": "train", "anchor": "A woman is riding a blue bicycle in a park.", "positive": "A woman cycling around in the park"}
+{"split": "train", "anchor": "A well built black man stands in the subway, listening to headphones.", "positive": "A man with headphones on is standing in a subway."}
+{"split": "train", "anchor": "A well built black man stands in the subway, listening to headphones.", "positive": "A man listens to music while waiting for the train."}
+{"split": "train", "anchor": "A woman is holding a baby by a window.", "positive": "There is a baby in the picture."}
+{"split": "train", "anchor": "A man and woman are sitting at a table in front of a sign that reads IL PORTO and two wine bottles and two wineglasses are on the table.", "positive": "Two people are ingesting alcohol."}
+{"split": "train", "anchor": "Two men wrestle on the floor in front of an group of young men.", "positive": "Two men are wrestling on the floor."}
+{"split": "train", "anchor": "Rugby player lifted to attempt a score against a red team defending.", "positive": "sports team attempts to score"}
+{"split": "train", "anchor": "Rugby player lifted to attempt a score against a red team defending.", "positive": "the player tries to score"}
+{"split": "train", "anchor": "A woman wearing a white baseball cap purple coat holding a poster.", "positive": "A woman with a hat holding a poster."}
+{"split": "train", "anchor": "A little girl in a red flowered dress with a tennis racket.", "positive": "A little girl in red."}
+{"split": "train", "anchor": "A little girl in a red flowered dress with a tennis racket.", "positive": "A little girl in red plays tennis."}
+{"split": "train", "anchor": "A boy rides on a camel in a crowded area while talking on his cellphone.", "positive": "A boy is riding an animal."}
+{"split": "train", "anchor": "There are three men in this picture, two are on motorbikes, one of the men has a large piece of furniture on the back of his bike, the other is about to be handed a piece of paper by a man in a white shirt.", "positive": "A man is receiving a piece of paper."}
+{"split": "train", "anchor": "Two black dogs are frolicking around the grass together.", "positive": "Two dogs play in the grass."}
+{"split": "train", "anchor": "A young girl wearing a pink coat plays with a yellow toy golf club.", "positive": "A girl is playing."}
+{"split": "train", "anchor": "A young girl wearing a pink coat plays with a yellow toy golf club.", "positive": "A kid is swinging a toy golf club."}
+{"split": "train", "anchor": "A man wearing a yellow striped shirt laughs while seated next to another man who is wearing a light blue shirt and clasping his hands together.", "positive": "Two men sitting together."}
+{"split": "train", "anchor": "Two men dressed in black practicing martial arts on a gym floor.", "positive": "Two men are doing martial arts."}
+{"split": "train", "anchor": "A young man in a white and pink striped shirt is riding in a horse and buggy down a paved road.", "positive": "A man is riding a horse"}
+{"split": "train", "anchor": "The woman is holding up the line with the fish that she caught in the lake with her bamboo fishing pole.", "positive": "The woman is fishing."}
+{"split": "train", "anchor": "A woman wearing gray pants, a white blouse and a black vest is jumping with one hand in the air as she goes through an indoor stadium.", "positive": "The jumping lady in slacks also has her hand raised."}
+{"split": "train", "anchor": "A shirtless man wearing a black hat and a scarf works on an anvil.", "positive": "A man works with an anvil."}
+{"split": "train", "anchor": "A brunette woman in a multicolored floral outfit and a pearl necklace is talking while holding a wineglass.", "positive": "a woman holds a glass"}
+{"split": "train", "anchor": "A soldier is handing a picture to a woman holding a Donald Duck bag.", "positive": "A soldier hands a woman a picture."}
+{"split": "train", "anchor": "A young boy in a gray and white striped shirt is playing guitar.", "positive": "A kid is playing the guitar."}
+{"split": "train", "anchor": "Professional women at the registration table of an event while men in suits look on.", "positive": "People gather for an event."}
+{"split": "train", "anchor": "A male soccer player has his foot extended as if he has just kicked the soccer ball while the ball flies through the air.", "positive": "The man is outside."}
+{"split": "train", "anchor": "A man and a girl are both looking at something of interest.", "positive": "Something catches the eye of a man and girl"}
+{"split": "train", "anchor": "A woman walks on a sidewalk wearing a white dress with a blue plaid pattern.", "positive": "The woman is walking outside."}
+{"split": "train", "anchor": "A man doing maintenance on the railroad tracks", "positive": "There is a man working on the railroad tracks."}
+{"split": "train", "anchor": "Dog standing in grassy sand dune.", "positive": "A dog stands in sand near grass."}
+{"split": "train", "anchor": "People protesting ICE raids in front of a school.", "positive": "A group of people are participating in a protest."}
+{"split": "train", "anchor": "Two people work construction on the inside of a house.", "positive": "Two people work inside."}
+{"split": "train", "anchor": "There is a large group of people in front of Papa John's restaurant.", "positive": "The people are outside of the restaurant."}
+{"split": "train", "anchor": "A crowd watches a group of people dressed in yellow shirts perform.", "positive": "Spectators watching a performance."}
+{"split": "train", "anchor": "A woman in black clothing runs down the street barefoot next to two people on bicycles and a female runner.", "positive": "The woman is outdoors."}
+{"split": "train", "anchor": "A man in a Santa Claus costume is sitting on a wooden chair holding a microphone and a stringed instrument.", "positive": "The man is wearing a costume."}
+{"split": "train", "anchor": "A building that portrays beautiful architecture stands in the sunlight as somebody on a bike passes by.", "positive": "A bicyclist passes an esthetically beautiful building on a sunny day"}
+{"split": "train", "anchor": "A person dressed in red and black outside a cracked wall.", "positive": "A person in red and black near a wall."}
+{"split": "train", "anchor": "Two brown-haired men wearing short-sleeved shirts and shorts are climbing stairs.", "positive": "The men are together."}
+{"split": "train", "anchor": "Two brown-haired men wearing short-sleeved shirts and shorts are climbing stairs.", "positive": "The men are going up the stairs."}
+{"split": "train", "anchor": "A young couple sit on the couch, the woman wearing a blue work shirt, her eyes half closed, while the man sits with his arm around her, looking towards the camera, in a gray shirt.", "positive": "A couple sit on the couch"}
+{"split": "train", "anchor": "A medium sized brown dog jumping", "positive": "The brown dog jumps up and down."}
+{"split": "train", "anchor": "A man in a white button up shirt, and a man in a brown button up shirt discussing something over a table of food.", "positive": "Two guys having a conversation."}
+{"split": "train", "anchor": "Woman being photographed near a bicycle.", "positive": "Someone is shooting a photo."}
+{"split": "train", "anchor": "On the sidewalk, near the store's entrance, a local entertains all, by playing the accordion.", "positive": "A local is playing an accordion."}
+{"split": "train", "anchor": "Several bicycles parked and a couple walking together.", "positive": "Two people are near some bicycles."}
+{"split": "train", "anchor": "A man is on the ground taking his shirt off as a crowd watches.", "positive": "The crowd watches a person take off his shirt."}
+{"split": "train", "anchor": "A black dog is drinking next to a brown and white dog that is looking at an orange ball in the lake, whilst a horse and rider passes behind.", "positive": "Two dogs near a lake, while a person rides by on a horse."}
+{"split": "train", "anchor": "A young man in black pants and a gray shirt holds a skateboard with colorful decals upright while sitting on a gray stone block.", "positive": "The person is seated on a rock."}
+{"split": "train", "anchor": "A toddler dressed only in a pamper is sitting on the floor playing with 4 \"car\" pieces to a train set.", "positive": "A child plays with a train set."}
+{"split": "train", "anchor": "Two teams of children, one green the other red, play each other in a game of Rugby while it rains.", "positive": "The childrens rugby teams, red versus green are playing in the rain."}
+{"split": "train", "anchor": "A man and a woman are jumping in midair and holding hands, a cloudy sky in the background.", "positive": "The man and woman are physically touching each other."}
+{"split": "train", "anchor": "Five Women, wearing beautiful, colorful saris, in a circle, dancing with their hands raised and touching.", "positive": "There are five women close to each other."}
+{"split": "train", "anchor": "Five little boys are playing baseball.", "positive": "A few little boys playing baseball outside."}
+{"split": "train", "anchor": "A man in yellow, white, and blue bicycle clothing and helmet grimaces as he rides his bicycle.", "positive": "A man is riding a bicycle."}
+{"split": "train", "anchor": "Two older men standing in front of a store of sorts.", "positive": "two older men stand"}
+{"split": "train", "anchor": "Two women playing field hockey on AstroTurf.", "positive": "Women playing a game of field hockey."}
+{"split": "train", "anchor": "A goalie tries to catch a ball during a soccer game.", "positive": "a goalie is doing his job as a goalie."}
+{"split": "train", "anchor": "A woman wearing a red dress and head covering is standing outside of a building.", "positive": "A woman is outside."}
+{"split": "train", "anchor": "A man in his own world of him and his music just entertaining on the street corner.", "positive": "A man is on a street corner."}
+{"split": "train", "anchor": "A man in an orange vest is on the sidewalk playing a guitar and singing while others are walking down the sidewalk.", "positive": "A man is playing a guitar on the sidewalk and singing."}
+{"split": "train", "anchor": "a man doing tricks on a motorcycle", "positive": "A guy does stunts on a motorbike."}
+{"split": "train", "anchor": "A man in a bar drinks from a pitcher while a man in a green hat looks on and a woman in a black shirt drink from a glass.", "positive": "A women in black drinks."}
+{"split": "train", "anchor": "A group of children playing and having a good time.", "positive": "The kids are together."}
+{"split": "train", "anchor": "Inside the igloo, the young man gets ready for his overnight stay.", "positive": "The young man gets ready for his overnight stay."}
+{"split": "train", "anchor": "Two female basketball teams watch suspenseful as the basketball nears the basket.", "positive": "Two teams are following the movement of a basketball."}
+{"split": "train", "anchor": "A group of girls ride an ATV.", "positive": "Girls ride ATVs."}
+{"split": "train", "anchor": "Man in brown and red checkered button up shirt and blue jeans makes a male and female laugh.", "positive": "A person in casual clothing is causing two others to be merry."}
+{"split": "train", "anchor": "A girl with a purple sweater and a green headband is doing classwork in a classroom.", "positive": "A girl is doing work in a classroom."}
+{"split": "train", "anchor": "A young boy is looking into a silver cellphone while resting his light brown-haired head on top of a resting blond dog's head.", "positive": "A person looking"}
+{"split": "train", "anchor": "The man is walking the bride down the aisle.", "positive": "A guy is participating in a wedding."}
+{"split": "train", "anchor": "Three people are kayaking in dark waters.", "positive": "Three people are in a boat."}
+{"split": "train", "anchor": "Two children standing in the grass being sprayed by a hose.", "positive": "Children are getting hosed down on the grass"}
+{"split": "train", "anchor": "A crowd on a city street watches a man flipping in the air.", "positive": "The man is doing tricks."}
+{"split": "train", "anchor": "Two brown dogs with green harnesses play tug-of-war.", "positive": "There are dogs playing together"}
+{"split": "train", "anchor": "Guy in a dark suit, with a cigarette in his right hand while talking on the phone.", "positive": "The guy has on a suit smoking a cig and talking on the phone."}
+{"split": "train", "anchor": "There are two people running around a track in lane three and the one wearing a blue shirt with a green thing over the eyes is just barely ahead of the guy wearing an orange shirt and sunglasses.", "positive": "Two people run around a track."}
+{"split": "train", "anchor": "A young adolescent is jumping into a pool.", "positive": "The child is diving in the pool."}
+{"split": "train", "anchor": "A young man and young woman wearing backpacks are placing or removing an item from an old white tree snag, with other people standing or sitting in the background.", "positive": "a man and woman with backpacks"}
+{"split": "train", "anchor": "A woman stands at a podium with a slide show behind her.", "positive": "A woman is standing at a podium."}
+{"split": "train", "anchor": "A surfer is surfing catches a wave.", "positive": "A surfer catches a wave."}
+{"split": "train", "anchor": "A man sleeping on the ground in a subway.", "positive": "There is a man on the ground."}
+{"split": "train", "anchor": "Two girls play with origami.", "positive": "The girls hold paper"}
+{"split": "train", "anchor": "A photographer snaps a midair action shot of a snowboarder.", "positive": "The photographer has a camera."}
+{"split": "train", "anchor": "A man standing in front of a brick building.", "positive": "A man is outside."}
+{"split": "train", "anchor": "An adult ballerina shows you children how to dance.", "positive": "A ballerina is teaching kids ballet."}
+{"split": "train", "anchor": "People in orange robes line up behind a man wearing sunglasses.", "positive": "People line up behind a one other person."}
+{"split": "train", "anchor": "Two Children playing baseball at the park.", "positive": "Children playing baseball."}
+{"split": "train", "anchor": "Two people are sitting next to a wood-stacked campfire at night.", "positive": "People are sitting outside at night."}
+{"split": "train", "anchor": "A young girl in a white summer dress walks the outer edges of a large park fountain.", "positive": "The girl is wearing a white dress."}
+{"split": "train", "anchor": "An older man sitting on a stool on the sidewalk playing a violin.", "positive": "An old man plays the violin on the sidewalk."}
+{"split": "train", "anchor": "2 woman walking down the street next to graffiti", "positive": "The woman are by grafitti."}
+{"split": "train", "anchor": "An older man is standing outside in front of a truck.", "positive": "A man is on his feet."}
+{"split": "train", "anchor": "A guy singing on stage with a cool black shirt, while turning his microphone to the audience so they can sing along.", "positive": "A guy is singing on stage along with the audience."}
+{"split": "train", "anchor": "A hot-air balloon getting filled.", "positive": "A hot-air balloon is being operated on."}
+{"split": "train", "anchor": "An Indian man standing on the bank of a river.", "positive": "There is a man by the river."}
+{"split": "train", "anchor": "This crib contains a baby, stuffed animals, a box of matches, a cordless drill, a paperback novel, and a blanket.", "positive": "The baby is in the crib."}
+{"split": "train", "anchor": "Two guys and a woman standing and talking in a playground.", "positive": "Three adults are talking in the playground."}
+{"split": "train", "anchor": "A man in a yellow shirt does East Asian calligraphy.", "positive": "A man does calligraphy."}
+{"split": "train", "anchor": "Two girls talk at an ice skating rink.", "positive": "Two girls are near the ice."}
+{"split": "train", "anchor": "A group of people standing in front of a club.", "positive": "A group of people in front of a club."}
+{"split": "train", "anchor": "A sleeping toddler has toppled out of his crib.", "positive": "A baby"}
+{"split": "train", "anchor": "A sleeping toddler has toppled out of his crib.", "positive": "A toddler slept"}
+{"split": "train", "anchor": "Balding man in gray sweater plays with his dog.", "positive": "A man is with an animal."}
+{"split": "train", "anchor": "The small girl is sitting in a harness, strapped to a tether, while others watch.", "positive": "There is a girl in a harness."}
+{"split": "train", "anchor": "A black dog runs with a deflated ball and a tiny tire.", "positive": "A dog with a ball."}
+{"split": "train", "anchor": "People are walking along the street.", "positive": "Humans beings are ambling down a road."}
+{"split": "train", "anchor": "A man is sitting in a chair and looking at something that he is holding.", "positive": "A man is sitting down looking at something."}
+{"split": "train", "anchor": "An old women in a purple skirt is gardening with a old tool.", "positive": "There is a woman wearing purple outside."}
+{"split": "train", "anchor": "Two girls are on a street sidewalk and one is sitting.", "positive": "girls are on the sidewalk"}
+{"split": "train", "anchor": "Women are standing outside", "positive": "There are muliple women outdoors."}
+{"split": "train", "anchor": "A guy with long brown curly hair wearing a white t-shirt is looking into the camera with something in his mouth. a", "positive": "A person looks at something"}
+{"split": "train", "anchor": "A guy with long brown curly hair wearing a white t-shirt is looking into the camera with something in his mouth. a", "positive": "A person with long hair looks at the camera"}
+{"split": "train", "anchor": "The man in black has a condom on his head.", "positive": "The man is wearing a prophylactic on his head."}
+{"split": "train", "anchor": "A woman is holding one young children with another standing next to her while a man is sitting by a small campfire.", "positive": "A woman is holding one young children with another standing next to her"}
+{"split": "train", "anchor": "A distant person is climbing up a very sheer mountain.", "positive": "People are outside climbing."}
+{"split": "train", "anchor": "Four female children gather around a brown table to paint.", "positive": "Kids are working on art."}
+{"split": "train", "anchor": "Two girls and a guy are involved in a pie eating contest.", "positive": "Three people are stuffing their faces."}
+{"split": "train", "anchor": "A couple in bathing suits walk on a beach.", "positive": "there is a couple"}
+{"split": "train", "anchor": "A basset hound is tied to a doorway in an alley in front of a man and woman.", "positive": "The dog is outside."}
+{"split": "train", "anchor": "A man in a plaid shirt and brown pants walking around town with one hand in his pocket.", "positive": "The man is going for a walk."}
+{"split": "train", "anchor": "A young man plays a racing video game.", "positive": "a young man is staring at a screen"}
+{"split": "train", "anchor": "A man napping on the ground with a shirt over his eyes with a person standing beside him.", "positive": "A sleeping man."}
+{"split": "train", "anchor": "A woman in a green skirt and white tank top singing into a microphone.", "positive": "A woman sings."}
+{"split": "train", "anchor": "A man wearing blue jeans and a black shirt is talking to a man wearing white shorts while they are sitting outside in folding chairs on a patio.", "positive": "a man wearing jeans"}
+{"split": "train", "anchor": "A man with a gray shirt is rehearsing in front of a empty drum set.", "positive": "A man practices in front of a drum set."}
+{"split": "train", "anchor": "A mom and son enjoying a day in the park.", "positive": "A mom and son enjoying a day"}
+{"split": "train", "anchor": "A soccer game in a large area with 8 yellow players and 4 black players.", "positive": "There is a soccer game with 12 players."}
+{"split": "train", "anchor": "A child in shorts throws a snowball at a mountain.", "positive": "The kid is playing outside"}
+{"split": "train", "anchor": "Four children are dressed as clowns and dancers on a stage while another two children dressed as clowns are suspended from ropes.", "positive": "Six children are putting on a clown show."}
+{"split": "train", "anchor": "People are getting money our of an ATM.", "positive": "People are getting money from an ATM."}
+{"split": "train", "anchor": "Here is a picture of someone doing diagnostics on a vehicle in the dark.", "positive": "Someone is looking at a vehicle."}
+{"split": "train", "anchor": "Young children and parents splashing around a public fountain.", "positive": "There are families playing in a fountain"}
+{"split": "train", "anchor": "A guy on a skateboard, jumping off some steps.", "positive": "a guy with a skateboard making a jump"}
+{"split": "train", "anchor": "A little girl in a purple cap blows soap bubbles.", "positive": "There are soap bubbles being blown."}
+{"split": "train", "anchor": "A man and a woman is walking with a dog across a beach", "positive": "The dog is walking."}
+{"split": "train", "anchor": "A woman in a long-sleeved shirt checks her phone as a man in a leather jacket passes behind her.", "positive": "She checks her phone."}
+{"split": "train", "anchor": "Two little girls play in a fountain.", "positive": "There are girls outdoors"}
+{"split": "train", "anchor": "A boy is posing next to his scooter.", "positive": "A boy is next to a scooter."}
+{"split": "train", "anchor": "Closeup of an elderly woman walking across a street with her male companion.", "positive": "People are outside."}
+{"split": "train", "anchor": "Two men wearing brown hats are doing work on a yellow house.", "positive": "Two guys are doing work on a dwelling."}
+{"split": "train", "anchor": "A man and woman and two small children are sitting in the floor with wrapped Christmas presents.", "positive": "A man and woman are sitting around Christmas presents."}
+{"split": "train", "anchor": "A dog catching a Frisbee.", "positive": "A dog playing with a toy."}
+{"split": "train", "anchor": "A football coach guiding one of his players on what he should do.", "positive": "The coach knows how to play football."}
+{"split": "train", "anchor": "Man donned in jeans and football jersey prepares a meal complete with mean and beer, at his kitchen counter as the sunlight pours in from the kitchen window.", "positive": "A person is prepaing a meal during the day."}
+{"split": "train", "anchor": "A group of young women wearing black dresses stand in a row with three of them holding bouquets.", "positive": "A group of women with flowers."}
+{"split": "train", "anchor": "A girl in a red dress and white sneakers bouncing a tennis ball with a tennis racket.", "positive": "A girl is playing tennis."}
+{"split": "train", "anchor": "A waitress is serving customers at a restaurant.", "positive": "A waitress is doing her job at the restaurant."}
+{"split": "train", "anchor": "A man and woman are pictured from behind sitting close together on a couch while they play Nintendo DS", "positive": "A pair of people play video games together on a couch."}
+{"split": "train", "anchor": "2 people in blue and purple costumes are looking at each other with a hill in the background.", "positive": "2 people looking at one another"}
+{"split": "train", "anchor": "A group of six people, men and women, hold up a pole in the middle of a forest while another woman monitors this action.", "positive": "The group of people hold up a pole."}
+{"split": "train", "anchor": "A man and his two sons purchase food.", "positive": "They are shopping."}
+{"split": "train", "anchor": "A man is navigating a boat.", "positive": "A man is on a water vehicle."}
+{"split": "train", "anchor": "Several people are walking on a street and there is a large, blue crane towering and leaning against a building.", "positive": "Several people are walking on a street."}
+{"split": "train", "anchor": "An older man looks over a younger man wielding an ax chopping wood in a fall setting.", "positive": "Men are outdoors."}
+{"split": "train", "anchor": "A man in a hard hat and orange safety vest works on a machine in smoky air.", "positive": "A man is working on a machine."}
+{"split": "train", "anchor": "A young boy slides into home plate while playing little league baseball.", "positive": "Boy playing baseball."}
+{"split": "train", "anchor": "A man in a blue robe walking a herd of camels in the desert.", "positive": "A man is walking a herd of animals."}
+{"split": "train", "anchor": "A girl is sitting in a chair blowing up a large yellow party balloon.", "positive": "A child blows up balloons."}
+{"split": "train", "anchor": "Three men gathered around a table of pink fish.", "positive": "A bunch of people are gathered around a piece of furniture."}
+{"split": "train", "anchor": "The tiny girl dressed in a butterfly ballet costume, waves her wand near a nutcracker statue.", "positive": "A small girl dances ballet."}
+{"split": "train", "anchor": "A young girl performing the nutcracker.", "positive": "a child was there"}
+{"split": "train", "anchor": "Male crowd surfing at a concert.", "positive": "A man is at a concert."}
+{"split": "train", "anchor": "Blue bus parked with back door opened as man in white shirt walk by it.", "positive": "Guy walks by bus."}
+{"split": "train", "anchor": "A dune buggy with one male passenger gets some air as it drives over a sand dune.", "positive": "A dune buggy drives over sand"}
+{"split": "train", "anchor": "Someone holding a bag of oranges walking outside.", "positive": "Someone is holding oranges and walking"}
+{"split": "train", "anchor": "A dog plays with a ball at the beach.", "positive": "A dog plays ball."}
+{"split": "train", "anchor": "This is a picture of three young men, dressed in suits with one on a bike, and of a young lady wearing a white dress.", "positive": "three guys in suits"}
+{"split": "train", "anchor": "A girl and boy are smiling in a green hallway.", "positive": "People are standing in a hallway."}
+{"split": "train", "anchor": "A female dancer works on striking a pose.", "positive": "The woman is practicing modeling."}
+{"split": "train", "anchor": "A young girl sitting on a white comforter on a bed covered with clothing, holding a yellow stuffed duck.", "positive": "A yellow duck being held by a girl."}
+{"split": "train", "anchor": "Three people are wading in shallow water near a stone path and spraying fountains.", "positive": "Three people are wading in the water by the fountains."}
+{"split": "train", "anchor": "A baby smiles while swinging in a blue infant swing.", "positive": "a baby smiling"}
+{"split": "train", "anchor": "a girl at a wedding holding some orange flowers", "positive": "A girl is holding some orange flowers at a wedding."}
+{"split": "train", "anchor": "There are three policemen on bikes making sure that the streets are cleared for the president.", "positive": "Three policeman ride on bikes"}
+{"split": "train", "anchor": "There are three policemen on bikes making sure that the streets are cleared for the president.", "positive": "Three policemen patrol the streets on bikes"}
+{"split": "train", "anchor": "The wrestler in white shorts is preparing to body slam his opponent in black shorts while the referee prepares to jump in.", "positive": "The athletes are wrestling."}
+{"split": "train", "anchor": "A man and a girl sit inside a floating tube in the water.", "positive": "Two people sit in a floating tube."}
+{"split": "train", "anchor": "The surfer crouches low and rides the wave.", "positive": "A person surfs."}
+{"split": "train", "anchor": "Two people are walking down an isolated road.", "positive": "People are walking outside."}
+{"split": "train", "anchor": "Person with a black helmet and vest, with a white undershirt, riding on a motorcycle on the street.", "positive": "A person rides a motorcycle on the street."}
+{"split": "train", "anchor": "A brown kid wearing jeans and no shirt is weaving a straw rug.", "positive": "The boy is using his hands to weave a rug."}
+{"split": "train", "anchor": "A small child sits in the water, holding on to a bit of wood while smiling for a picture.", "positive": "There is a child smiling for a picture."}
+{"split": "train", "anchor": "Three women, two wearing red shirts and one wearing a purple shirt, and a man, wearing a light blue shirt, jump on a basketball court with balls in their hands.", "positive": "Some people's are playing basketball in basketball court"}
+{"split": "train", "anchor": "Three women, two wearing red shirts and one wearing a purple shirt, and a man, wearing a light blue shirt, jump on a basketball court with balls in their hands.", "positive": "Three people's are playing basketball and holds and ball in their hands"}
+{"split": "train", "anchor": "A young girl has her hands in a tub of water with leaves in it.", "positive": "A girl with her hands in a tub."}
+{"split": "train", "anchor": "Two toddler girls appear to enjoy basking on a pile of leaves as they smile for the camera.", "positive": "Two toddlers play on a pile of leaves."}
+{"split": "train", "anchor": "A man in a red shirt is sitting at his desk with one leg on the desk, using a computer with two screens set up side by side.", "positive": "A male is not sitting outside."}
+{"split": "train", "anchor": "A dirt bike rider riding through the woods over logs.", "positive": "The dirt bike rider is riding a dirt bike."}
+{"split": "train", "anchor": "A girl is posing outside.", "positive": "A girl is outside."}
+{"split": "train", "anchor": "There is a room full of pictures all in the wall and a woman in a coat is looking back over her shoulders strangely.", "positive": "a room with pictures"}
+{"split": "train", "anchor": "A girl is feeding a goat.", "positive": "They are outside."}
+{"split": "train", "anchor": "The front of the cafe must remain free of trash if customers are to be enticed to enter.", "positive": "The front door is clear of trash."}
+{"split": "train", "anchor": "Blurry people walking in the city at night.", "positive": "People walking in the city"}
+{"split": "train", "anchor": "A woman with short blond-hair smiling and singing into a microphone while a man in a striped shirt, further back, plays an acoustic guitar.", "positive": "Two people are performing."}
+{"split": "train", "anchor": "A group of people looking at menus in a white restaurant.", "positive": "The people are inside."}
+{"split": "train", "anchor": "A woman sits in a chair under a tree and plays an acoustic guitar.", "positive": "A woman plays an acoustic guitar under a tree."}
+{"split": "train", "anchor": "A person on a bicycle wears a helmet and jumps, soaring over the ground in front of a skyline and lake.", "positive": "A person outside with a bike."}
+{"split": "train", "anchor": "A person is climbing and has nearly reached the sign at the top", "positive": "a person outside"}
+{"split": "train", "anchor": "Man juggling apples while sitting on a couch with another man on one side and a woman on the other.", "positive": "Two men sitting near a woman."}
+{"split": "train", "anchor": "Two little girls and one little boy are running on the grass.", "positive": "Three kids are running."}
+{"split": "train", "anchor": "A person crouches under a yellow umbrella on the beach.", "positive": "There is an umbrella and a person on a beach."}
+{"split": "train", "anchor": "A boat docked on a river.", "positive": "There's a dock"}
+{"split": "train", "anchor": "Man with black and white hair wearing a white shirt and long boots sweeps outside.", "positive": "A man has black and white hair"}
+{"split": "train", "anchor": "A group of young Asian men who are sans shirts and wearing identical black and white plaid pants with red belts are dancing and waving their arms in the air around a fire.", "positive": "The men are close to fire."}
+{"split": "train", "anchor": "A woman with blond-hair is sitting at a table and talking to a man with glasses.", "positive": "Two people converse at a table."}
+{"split": "train", "anchor": "Two people, one in light jeans and a striped shirt, are playing pool.", "positive": "The people play pool"}
+{"split": "train", "anchor": "A man is creating a sand painting on the floor.", "positive": "A man is making art."}
+{"split": "train", "anchor": "Football players on a field in front of a crowd.", "positive": "There is a crowd"}
+{"split": "train", "anchor": "A man plays mini-gold on the SportsCenter set while two others observe.", "positive": "The man is being watched."}
+{"split": "train", "anchor": "Two dancers in azure appear to be performing in an alleyway.", "positive": "A pair of people are in the alleyway."}
+{"split": "train", "anchor": "A well safety equipment biker racing on the trail in a wooded area with number 569 on his bike", "positive": "A biker races on the trail"}
+{"split": "train", "anchor": "Two monks are visiting a big city.", "positive": "The monks are dressed in their robes enjoying the big city."}
+{"split": "train", "anchor": "A young girl in red pants looks at a window mannequin as people walk past.", "positive": "A girl is in front of a window."}
+{"split": "train", "anchor": "A man curls up in an orange blanket on the street.", "positive": "A man is holding a blanket outdoors."}
+{"split": "train", "anchor": "Men playing football.", "positive": "Some men are playing a game."}
+{"split": "train", "anchor": "An African-American football player, wearing jersey number 12 for the University of Oklahoma, throws a football to his left.", "positive": "A man throws a football."}
+{"split": "train", "anchor": "Man wearing a mask of an old man.", "positive": "A man wears a mask."}
+{"split": "train", "anchor": "A band is playing on a stage while a lady sings.", "positive": "A woman sings."}
+{"split": "train", "anchor": "A woman walks down the road in all black as she holds a red umbrella over her head in the rain.", "positive": "The woman in black is walking through a rainstorm with her umbrella."}
+{"split": "train", "anchor": "A light brown dog with his tail in the air jumps of a pontoon toward the water.", "positive": "A dog jumps toward the water."}
+{"split": "train", "anchor": "An older couple is resting on a bench.", "positive": "Two people are sitting next to each other."}
+{"split": "train", "anchor": "A group of people in white uniforms doing a show in the middle of the street.", "positive": "People are wearing white uniforms."}
+{"split": "train", "anchor": "Man in leather jacket reading a book.", "positive": "A man is reading"}
+{"split": "train", "anchor": "Three men converse in a crowd.", "positive": "Three men are in a crowd"}
+{"split": "train", "anchor": "Two men one in orange shirt, who is ahead, and one in green shirt running a race.", "positive": "Two men running in a race."}
+{"split": "train", "anchor": "A person wearing a robe and a pointed hat is holding a basket of bananas.", "positive": "A person has some fruit."}
+{"split": "train", "anchor": "children are playing with a mortar and pistil", "positive": "THe children are playing."}
+{"split": "train", "anchor": "A crowd gathers along the handrail of a boardwalk to watch young men leap into the air on the beach sand.", "positive": "A number of boys are airborne at the beach."}
+{"split": "train", "anchor": "older men talking and standing around.", "positive": "The older men are visiting with each other."}
+{"split": "train", "anchor": "A man with white tennis shoes and an orange jacket, is sitting in a lawn chair.", "positive": "a man is sitting in a lawn chair"}
+{"split": "train", "anchor": "Three women in festive dresses are dancing in a large city street while a large crowd is behind them holding up a banner.", "positive": "Three women dance in front of a large crowd"}
+{"split": "train", "anchor": "A woman in a blue tank-top rides a blue bicycle in front of a crowd of meandering pedestrians.", "positive": "A woman rides a bike in front of a crowd"}
+{"split": "train", "anchor": "A crowd of people walking on a pavement at night.", "positive": "It is the evening."}
+{"split": "train", "anchor": "A couple is a standing together the woman is adjusting a flower on the man's lapel and they are dressed in wedding apparel.", "positive": "People are going to a wedding."}
+{"split": "train", "anchor": "a woman applies makeup to a woman in black.", "positive": "The woman is putting makeup on the woman in black."}
+{"split": "train", "anchor": "At a convention, a man takes a phone call behind the booth where he is selling things while others examine his merchandise.", "positive": "A man is at a booth."}
+{"split": "train", "anchor": "One man dressed in a martial arts uniform kicks another man dressed the same way in the groin while an umpire and audience looks on.", "positive": "One man kicks another in the groin."}
+{"split": "train", "anchor": "A young boy in a Cookie Monster t-shirt sits on the ground on a fall day, holding a fallen leaf in his hand as an expression of joy lights up on his face.", "positive": "A young boy is sitting outdoors."}
+{"split": "train", "anchor": "A young boy in a Cookie Monster t-shirt sits on the ground on a fall day, holding a fallen leaf in his hand as an expression of joy lights up on his face.", "positive": "A young boy is playing in a pile of leaves."}
+{"split": "train", "anchor": "A shirtless man is sitting on a chair on the sidewalk reading a book.", "positive": "A man is reading outdoors."}
+{"split": "train", "anchor": "A man in a beige trench coat is walking in the rain.", "positive": "A gentleman wearing a beige trench coat is walking in the rain."}
+{"split": "train", "anchor": "A man and a woman are walking next to a flower display case and an escalator.", "positive": "Two people are walking."}
+{"split": "train", "anchor": "A young female student, wearing an owl t-shirt, works on an experiment by filling her test tubes.", "positive": "The female student worked on the experiment."}
+{"split": "train", "anchor": "An old man and a child walk together along a pathway near a building.", "positive": "Two people are walking together."}
+{"split": "train", "anchor": "A woman prays while a young girl lights a fire", "positive": "The woman is praying."}
+{"split": "train", "anchor": "Two men pause on a rock while hiking in barren terrain.", "positive": "Two men are hiking outdoors."}
+{"split": "train", "anchor": "A young dark-haired woman crouches on the banks of a river while washing dishes.", "positive": "A woman washes dishes."}
+{"split": "train", "anchor": "A man and woman are drinking at a bar.", "positive": "Two people are having drinks"}
+{"split": "train", "anchor": "Three sisters, barefoot in pink dresses and who range in age from preschool to teenager are pictured on a beach as they look out at the Ocean.", "positive": "Three sisters, barefoot in pretty pink dresses and who range in age from preschool to teenager"}
+{"split": "train", "anchor": "Three sisters, barefoot in pink dresses and who range in age from preschool to teenager are pictured on a beach as they look out at the Ocean.", "positive": "Three sisters, barefoot in pink dresses and who range in age from preschool to teenager"}
+{"split": "train", "anchor": "A woman in a yellow dress transporting picked food from the fields to wherever it may need to go.", "positive": "A woman transports her crops from the fields"}
+{"split": "train", "anchor": "A woman in a yellow dress transporting picked food from the fields to wherever it may need to go.", "positive": "A woman transports food from the fields"}
+{"split": "train", "anchor": "A reson is in a blue canoe in front of some plants.", "positive": "a blue canoe in front of some plants"}
+{"split": "train", "anchor": "Five people in cowboy hats are on horses at a rodeo show.", "positive": "People are riding horses."}
+{"split": "train", "anchor": "A bunch of people are walking in a crowded area.", "positive": "A bunch of people are in a busy area."}
+{"split": "train", "anchor": "Four females wearing helments are riding on an ATV.", "positive": "Four women are driving an all terrain vehicle."}
+{"split": "train", "anchor": "A race dog numbered six is midair.", "positive": "The dog is in midair"}
+{"split": "train", "anchor": "A young man is riding a dirt bike while standing up.", "positive": "The young man stands on the pedals of his dirt bike."}
+{"split": "train", "anchor": "A man and three kids walk up a paved hill.", "positive": "People are walking outside."}
+{"split": "train", "anchor": "A little girl in brown is playing with two hula-hoops.", "positive": "The girl has several toys."}
+{"split": "train", "anchor": "A man walking in a crowd, draped in a Canadian flag.", "positive": "A man is wearing a Canadian flag in the crowd."}
+{"split": "test", "anchor": "Man with mustache plays violin.", "positive": "The man is playing an instrument."}
+{"split": "test", "anchor": "A woman in a yellow shirt seated at a table.", "positive": "A person is waiting at a table."}
+{"split": "test", "anchor": "Two black dogs on a snow covered ground, the ground appears blue in the background, one dog is jumping with feet off the ground.", "positive": "The dogs are black."}
+{"split": "test", "anchor": "A man punting a football as fans from the opposing team watch in the background", "positive": "A man punts a football"}
+{"split": "test", "anchor": "Little girl eating cake outside.", "positive": "A Little girl is enjoying cake outside."}
+{"split": "test", "anchor": "Two cyclist a man and a woman enjoy a leisurely bike ride on the cobblestone path.", "positive": "The two cyclists are outdoors."}
+{"split": "test", "anchor": "Several men are sitting around a parking lot.", "positive": "There is people outside."}
+{"split": "test", "anchor": "A woman in a blue jacket is drinking tea from a cup.", "positive": "A woman wearing a blue jacket is drinking tea."}
+{"split": "test", "anchor": "People working digging a hole.", "positive": "People are outside digging a hole."}
+{"split": "test", "anchor": "A man is looking affected by results from his poker game.", "positive": "The man plays poker"}
+{"split": "test", "anchor": "Three young women pose for the camera at a parade.", "positive": "A trio of women get their picture taken."}
+{"split": "test", "anchor": "Three young women pose for the camera at a parade.", "positive": "Three young women are dressed for the parade."}
+{"split": "test", "anchor": "Four young people stand in a circle conversing, while a man in white button-down shirt, coral colored pants and green hand bandage stands to the side.", "positive": "The man is excluded from the conversation"}
+{"split": "test", "anchor": "Two men play basketball.", "positive": "Men are playing a sport together."}
+{"split": "test", "anchor": "A hiker pokes his head out of a tent high in the mountains.", "positive": "The hiker is outside."}
+{"split": "test", "anchor": "A middle-aged woman pretends to be a DJ as younger people point.", "positive": "People are pointing at a Middle-aged woman."}
+{"split": "test", "anchor": "A young child wearing a pink top is with a female adult.", "positive": "A kid is with a woman."}
+{"split": "test", "anchor": "A young woman wearing a black shirt and black shorts jumps in the air at the beach.", "positive": "A women in black at the beach."}
+{"split": "test", "anchor": "A woman building herself a sand castle.", "positive": "a women is making a sand castle"}
+{"split": "test", "anchor": "The elderly bus driver opening the door for a passenger who needs to get off.", "positive": "The elderly driver opens the bus doors."}
+{"split": "test", "anchor": "Outdoors in front of a crowd, a man plays an instrument by blowing into pipes he holds up to his face.", "positive": "A person playing an instrument outside."}
+{"split": "test", "anchor": "A man performs in an outdoor space, with a lot of onlookers.", "positive": "The man is performing."}
+{"split": "test", "anchor": "A Person in a dark shirt and shorts and a white helmet is jumping a bicycle over a mound of dirt.", "positive": "Someone rides a bicycle while wearing a helmet."}
+{"split": "test", "anchor": "A man on a scenic canoe trip.", "positive": "A man is on a canoe."}
+{"split": "test", "anchor": "Several toddlers in a room with many toys, a yellow lamp, a window, gray carpeting and paintings.", "positive": "Toddlers are in the room with toys."}
+{"split": "test", "anchor": "Several toddlers in a room with many toys, a yellow lamp, a window, gray carpeting and paintings.", "positive": "Several toddlers are in a room with many toys, a yellow lamp, a window, gray carpeting and paintings."}
+{"split": "test", "anchor": "Two race car drivers smile on a stage next to a female spokes model wearing a white dress and white and blue boots.", "positive": "Two race car drivers are on stage"}
+{"split": "test", "anchor": "A man is leaning out of a window to paint some decorative iron white.", "positive": "A man is painting."}
+{"split": "test", "anchor": "Two people sit facing away in a downtown scene with a motorcycle parked in front of a pool", "positive": "There are 2 people in this picture, as well as a two-wheeled vehicle."}
+{"split": "test", "anchor": "A fisherman with his friend is setting up his pole.", "positive": "Two guys get ready to fish."}
+{"split": "test", "anchor": "A US Air-force member is handing off a little girl and her toy unicorn to a local citizen.", "positive": "A person is taking a little girl with a toy from an Airman."}
+{"split": "test", "anchor": "A cyclist is performing a jump next to a black advertising banner.", "positive": "Someone performing a jump with a bicycle."}
+{"split": "test", "anchor": "Reflections of people walking in a big city.", "positive": "Several folks stroll through the city."}
+{"split": "test", "anchor": "A young child is washing his hands with soap in the kitchen.", "positive": "The child uses soap to wash his hands."}
+{"split": "test", "anchor": "A man is on the side of a mountain and hiking around huge rocks.", "positive": "A man is outdoors hiking."}
+{"split": "test", "anchor": "A little girl in a blue dress and white shoes is sitting on her red toy tractor, in a dirt road near a fence.", "positive": "The dress is blue."}
+{"split": "test", "anchor": "A little girl in a blue dress is sitting on a red you tractor.", "positive": "A girl sits on a vehicle."}
+{"split": "test", "anchor": "a blue and gray race car driving on a dirt track.", "positive": "A race car is driving on a dirt track."}
+{"split": "test", "anchor": "A bride wearing her bridal gown is taking pictures with her colorful wedding bouquet in front of cows.", "positive": "A bride is taking wedding pictures."}
+{"split": "test", "anchor": "A bride wearing her bridal gown is taking pictures with her colorful wedding bouquet in front of cows.", "positive": "A bride is taking pictures at a barn."}
+{"split": "test", "anchor": "A man smiles while he holds a newborn in a church pew.", "positive": "Someone holding their baby is smiling while sitting down."}
+{"split": "test", "anchor": "A brown dog is trying to retrive his orange ball that has fallen in a dirt hole.", "positive": "A dog is trying to get his toy back."}
+{"split": "test", "anchor": "A man in a white button-up shirt looks to the side while sitting at a table by the street.", "positive": "The man is sitting at the table."}
+{"split": "test", "anchor": "A young girl in a pretty pink and white blouse and shorts is participating in a soccer game with other children.", "positive": "Kids are playing a soccer game."}
+{"split": "test", "anchor": "A man is signing a guitar, whose owner is smiling and has a hat with lights attached to it.", "positive": "Two people are next to a guitar."}
+{"split": "test", "anchor": "A young man is pushing a lawn mower to mow the grass.", "positive": "A guy pushes a machine through the grass."}
+{"split": "test", "anchor": "The kid is wearing a blue jacket and standing in shallow beach water.", "positive": "The kid is at the beach."}
+{"split": "test", "anchor": "Six children at a table with a green tablecloth, five female, one male, looking at the camera, plates and condiments at the table, two empty chairs, and red roses in the background", "positive": "Kids are sitting in six of the eight chairs."}
+{"split": "test", "anchor": "A woman in a white hat and red dress holding hands with a man in a black jacket with a flower in his upper pocket.", "positive": "A woman is touching the man."}
+{"split": "test", "anchor": "A group of woman wearing scarves on their heads crowd together next to a building.", "positive": "A group of humans standing outside"}
+{"split": "test", "anchor": "A little girl planting her first flower in the sand.", "positive": "The little girl is planting her first flower."}
+{"split": "test", "anchor": "A girl in blue rides a horse over a tall jump.", "positive": "A girl is riding a horse."}
+{"split": "test", "anchor": "A horse and rider are in midair as they leap over an obstacle in a wooded area with another photographer snapping pictures.", "positive": "A person is riding a horse."}
+{"split": "test", "anchor": "Two girls riding on an amusement part ride.", "positive": "The girls are outdoors."}
+{"split": "test", "anchor": "Two girls on an amusement park ride smiling and laughing.", "positive": "The two girls were happy at the amusement park"}
+{"split": "test", "anchor": "Two girls on an amusement park ride smiling and laughing.", "positive": "On the amusement park ride there were two girls smiling and laughing"}
+{"split": "test", "anchor": "A man and women walk atop a hill.", "positive": "A man and woman are walking."}
+{"split": "test", "anchor": "At a little league baseball game, an umpire calls \"safe\" as a player crosses home.", "positive": "A player crosses home at a little league baseball game."}
+{"split": "test", "anchor": "An old dusty car is half way in the brown water.", "positive": "A car partially sticking out of water."}
+{"split": "test", "anchor": "A long-haired brown and white dog carries a snowball in his mouth.", "positive": "A dog carries a snowball."}
+{"split": "test", "anchor": "A young man in jogging slacks is checking information on his mobile devise while listening to something on a crowded commuter rail car.", "positive": "The young man is looking at his mobile device."}
+{"split": "test", "anchor": "A young man in jogging slacks is checking information on his mobile devise while listening to something on a crowded commuter rail car.", "positive": "a man in jogging pants checks his device"}
+{"split": "test", "anchor": "An african american woman with 2 young girls.", "positive": "There is a woman with two girls."}
+{"split": "test", "anchor": "Several people wait to checkout inside a store with a warehouse looking ceiling.", "positive": "many people are waiting in a store"}
+{"split": "test", "anchor": "Many people are in a cafeteria or restaurant, there are two workers wearing white and black who are taking their orders.", "positive": "People in a busy restaurant."}
+{"split": "test", "anchor": "Three people and a white dog are sitting in the sand on a beach.", "positive": "People sitting on the beach."}
+{"split": "test", "anchor": "Young boy with tongue out hula hooping with two hula hoops in a crowded area, man in blue shirt stands behind him.", "positive": "A boy is hula hooping while a man is behind him."}
+{"split": "test", "anchor": "A group of women wearing bikinis are playing beach volleyball.", "positive": "Women play volleyball."}
+{"split": "test", "anchor": "A man sweeping in the street.", "positive": "A man is cleaning the street."}
+{"split": "test", "anchor": "Male in brown leather jacket and black slacks, looking down at his phone, leaning against a brown painted box.", "positive": "Male in brown leather jacket and black slacks, looking down at his phone"}
+{"split": "test", "anchor": "Male in brown leather jacket and black slacks, looking down at his phone, leaning against a brown painted box.", "positive": "Male in brown leather jacket and tight black slacks, looking down at his phone"}
+{"split": "test", "anchor": "A woman dressed as Dorthy from the Wizard of Oz smiling at a baby, standing above her on a table, dressed as an elephant.", "positive": "Somebody who is depicted is wearing a costume from a movie."}
+{"split": "test", "anchor": "Woman in a dress standing in front of a line of a clothing line, with clothes hanging on the line.", "positive": "A woman in a dress is standing in front of a line."}
+{"split": "test", "anchor": "A woman is eating what appears to be a mussel.", "positive": "The woman is about to ingest food"}
+{"split": "test", "anchor": "Two kids begin to make a snowman on a sunny winter day.", "positive": "Two kids making a snowman."}
+{"split": "test", "anchor": "A man in a green shirt is singing karaoke while a young woman with long brownish hair stands by and listens.", "positive": "A man is singing a song."}
+{"split": "test", "anchor": "A man with a crop is trying to stay on a rearing horse.", "positive": "The horse is rearing"}
+{"split": "test", "anchor": "Excavation of the ruins of a ancient temple.", "positive": "A ancient temple is evacuated."}
+{"split": "test", "anchor": "A dog with big ears holds a ball in his mouth.", "positive": "The dog has big ears."}
+{"split": "test", "anchor": "A man riding a red motorbike near a large crowd of people by some tents.", "positive": "A man is on a motorbike."}
+{"split": "test", "anchor": "A woman in a wheelchair is talking to her friend while surrounded by other people walking in the park.", "positive": "The woman is outdoors."}
+{"split": "test", "anchor": "Old man with gray blanket on squatting against a wall", "positive": "Old man squats against a wall."}
+{"split": "test", "anchor": "A black dog holding an orange object in the water.", "positive": "A dog holds an object in the water."}
+{"split": "test", "anchor": "A youth is kicking a soccer ball in an empty brick area.", "positive": "A human kicking."}
+{"split": "test", "anchor": "Four men in red vests with crosses on them ski on a mountain.", "positive": "Four people are skiing"}
+{"split": "test", "anchor": "Three young girls in uniforms stand in front of a whiteboard looking at one another with one girl holding her arm out to another girl while another girl sits in her uniform in front of classroom posters and maps.", "positive": "Girls standing at a whiteboard in front of class."}
+{"split": "test", "anchor": "A woman wearing a hat and a man covering his eyes sit on benches on a boat.", "positive": "A women and a man are sitting on a boat"}
+{"split": "test", "anchor": "A man in a pink shirt is stealing an old couples bike, the possibility he is a loan shark collecting his dues are high.", "positive": "A couple is having there bike stolen."}
+{"split": "test", "anchor": "A girl in a green knit cap stands ready to push a sled, with a little boy behind her.", "positive": "A person in a green knit cap stands ready to push a sled, with a little boy behind her."}
+{"split": "test", "anchor": "A street vendor selling his art.", "positive": "A man is selling things on the street."}
+{"split": "test", "anchor": "A person on a bike is midair, twisting his body around the handlebars, with graffiti behind him.", "positive": "A person is riding a vehicle."}
+{"split": "test", "anchor": "A man with shoulder length dark hair sits near the rocks of a waterfront while holding a cigarette in his right hand.", "positive": "A man holding a cigarette."}
+{"split": "test", "anchor": "A boy cooking on a grill.", "positive": "A grill which a boy is cooking on."}
+{"split": "test", "anchor": "Two commandos with gun by a staircase and an old man holding a hat is sitting on the stairs.", "positive": "Two soldiers carry weapons."}
+{"split": "test", "anchor": "A brown-haired lady dressed all in blue denim sits in a group of pigeons.", "positive": "A lady in blue has birds around her."}
+{"split": "test", "anchor": "An old woman in a sunlit room winds rough yarn into balls, the finished yarn balls placed in a pile to her right.", "positive": "A woman winds yarn into a balls next to a pile of balls"}
+{"split": "test", "anchor": "A group of girls in matching brown dresses and sandals dance in unison.", "positive": "Girls dance together."}
+{"split": "test", "anchor": "A smiling woman is playing the violin in front of a turquoise background.", "positive": "A woman is sitting and playing the violin."}
+{"split": "test", "anchor": "A smiling woman is playing the violin in front of a turquoise background.", "positive": "A woman is playing an instrument."}
+{"split": "test", "anchor": "Two men, both have glasses, are wearing striped shirts are in the kitchen preparing a meal and washing up.", "positive": "Two guys are fixing a meal in the kitchen."}
+{"split": "test", "anchor": "A man wearing shorts is playing an acoustic guitar while a person in the background looks the other way.", "positive": "a guy plays music while others look away"}
+{"split": "test", "anchor": "Many people are listening to a concert, and TV crew is recording the audience reaction.", "positive": "People are listening to a concert."}
+{"split": "test", "anchor": "A man in a park holding a ball.", "positive": "A man is outdoors."}
+{"split": "test", "anchor": "A sports match is taking place between one team wearing the colors red and white and another team sporting the colors black and blue.", "positive": "The two teams are wearing different colors."}
+{"split": "test", "anchor": "An older man with large patches on his jeans looks on as a young man swings an axe downward toward a tree stump.", "positive": "Two men are outside."}
+{"split": "test", "anchor": "Three ladies wearing dresses are bent down in a muddy creek gathering green plants.", "positive": "Three women are outdoors."}
+{"split": "test", "anchor": "A female basketball player dribbling down court.", "positive": "A female basketball player is dribbling"}
+{"split": "test", "anchor": "A female basketball player dribbling down court.", "positive": "A female basketball player is going on the court."}
+{"split": "test", "anchor": "a surfer is riding the waves whilst another surfer sits on his board waiting.", "positive": "There are people surfing."}
+{"split": "test", "anchor": "A middle-aged man works under the engine of a train on rail tracks.", "positive": "A guy is working on a train."}
+{"split": "test", "anchor": "A man in a dark shirt and overalls is squatting down on gravel and working on a railroad car.", "positive": "A man dressed in a dark shirt with overalls is squatting down on gravel as he works on a railroad care."}
+{"split": "test", "anchor": "A man in a dark shirt and overalls is squatting down on gravel and working on a railroad car.", "positive": "A man in a dark shirt with overalls squatting down on gravel while working on a railroad car"}
+{"split": "test", "anchor": "A man in a dark shirt and overalls is squatting down on gravel and working on a railroad car.", "positive": "Several men wearing overalls are working on a railroad car while knelling on gravel"}
+{"split": "test", "anchor": "A man standing at the front of the room is pointing up while several people who are seated look towards him.", "positive": "A man standing in a room is pointing up."}
+{"split": "test", "anchor": "A construction worker peeking out of a manhole while his coworker sits on the sidewalk smiling.", "positive": "A worker is looking out of a manhole."}
+{"split": "test", "anchor": "A group of children walking on a trail.", "positive": "Children are walking."}
+{"split": "test", "anchor": "A boy in a colorful hat and red shirt holding a green seed at the beach.", "positive": "A boy is outdoors."}
+{"split": "test", "anchor": "A young women, in a black shirt, is holding a bike, while a young boy is holding a skateboard.", "positive": "A young woman is holding a bike while a young man is holding a skateboard."}
+{"split": "test", "anchor": "A white dog, a brown dog, and a black dog frolicking in a grassy field.", "positive": "Several dogs are playing outdoors."}
+{"split": "test", "anchor": "Two men sleeping on a park bench, slumped over each other.", "positive": "Two men are sleeping."}
+{"split": "test", "anchor": "Two men are listening to music through headphones.", "positive": "Two men listen to music."}
+{"split": "test", "anchor": "A woman is smiling at a baby in a stroller in a meadow.", "positive": "A woman is outdoors."}
+{"split": "test", "anchor": "A woman carrying a shopping bag in front of Fisher's Popcorn.", "positive": "a woman is shopping by fisher's popcorn"}
+{"split": "test", "anchor": "A young boy chases away two Canadian geese.", "positive": "The young boy is outdoors."}
+{"split": "test", "anchor": "A young boy chases away two Canadian geese.", "positive": "The young boy is running."}
+{"split": "test", "anchor": "A person is standing on top of a snow covered mountain.", "positive": "A person stands on a mountain."}
+{"split": "test", "anchor": "A well dressed man and woman wearing floral dress dancing.", "positive": "the man is well dressed."}
+{"split": "test", "anchor": "A goalie is watching the action during a soccer game.", "positive": "The goalie is standing by the net as the soccer game takes place."}

@@ -68,6 +68,34 @@ class TestModules(unittest.TestCase):
             relative = (expected - actual).norm() / expected.norm()
             self.assertLess(relative.item(), 0.25, scheme)
 
+    def test_chunked_dequant_matches_full(self):
+        linear = nn.Linear(64, 32)
+        x = torch.randn(3, 64)
+        for scheme in ("int8", "q4_0", "q4_c"):
+            quantized = QuantizedLinear(linear, scheme=scheme)
+            with torch.no_grad():
+                full = F.linear(x, quantized.dequantized_weight(), quantized.bias)
+                # One row per chunk forces the chunked path.
+                quantized.chunk_bytes = 64 * 4
+                chunked = quantized(x)
+            self.assertTrue(torch.allclose(full, chunked, atol=1e-6), scheme)
+
+    def test_int8_fastpath_matches_dequantized(self):
+        linear = nn.Linear(64, 32)
+        quantized = QuantizedLinear(linear, scheme="w8a8", act_bits=8)
+        x = torch.randn(5, 64)
+        from embeddinggemma2.quantization.core import fake_quant_activation_int8
+
+        with torch.no_grad():
+            # The fast path must match fake-quantized activations times the
+            # dequantized weight; integer accumulation differs only by float
+            # rounding of the two scales.
+            expected = F.linear(
+                fake_quant_activation_int8(x), quantized.dequantized_weight(), quantized.bias
+            )
+            actual = quantized(x)
+        self.assertLess(((expected - actual).norm() / expected.norm()).item(), 1e-5)
+
     def test_qat_linear_forward_and_grad(self):
         linear = nn.Linear(32, 16)
         qat = QATLinear(linear, weight_mode="q4_0")

@@ -16,7 +16,12 @@ from .preprocess import prepare_audio, prepare_image, prepare_video, read_wav
 
 
 class EmbeddingEncoder:
-    """Wraps a trained checkpoint and exposes modality-specific encode methods."""
+    """Wraps a trained checkpoint and exposes modality-specific encode methods.
+
+    Text batches are optionally length-sorted to reduce padding; media batches
+    are true batches (one sample per item) rather than one long interleaved
+    sequence, which improves throughput and keeps attention matrices small.
+    """
 
     def __init__(
         self,
@@ -25,6 +30,10 @@ class EmbeddingEncoder:
         config: Optional[EmbeddingGemma2Config] = None,
         device: Optional[str] = None,
         max_length: int = 8192,
+        vision_chunk_size: Optional[int] = None,
+        audio_chunk_size: Optional[int] = None,
+        fuse_inference: bool = False,
+        attn_implementation: Optional[str] = None,
     ):
         self.model = model
         self.tokenizer = tokenizer
@@ -34,10 +43,20 @@ class EmbeddingEncoder:
             or ("cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"))
         )
         self.model.to(self.device).eval()
+        if attn_implementation:
+            self.model.set_attn_implementation(attn_implementation)
+        if fuse_inference:
+            self.model.enable_inference_fusion(True)
         self.max_length = max_length
+        self.vision_chunk_size = vision_chunk_size
+        self.audio_chunk_size = audio_chunk_size
         self.collator = MultimodalCollator(
             tokenizer, self.config, max_length=max_length
         )
+
+    @property
+    def embedding_dim(self) -> int:
+        return int(self.config.text_config.embedding_dim)
 
     @classmethod
     def from_pretrained(
@@ -47,6 +66,7 @@ class EmbeddingEncoder:
         dtype: Optional[torch.dtype] = None,
         max_length: int = 8192,
         strict: bool = True,
+        **kwargs,
     ) -> "EmbeddingEncoder":
         from transformers import AutoTokenizer
 
@@ -60,13 +80,20 @@ class EmbeddingEncoder:
             device="cpu",
         )
         tokenizer = AutoTokenizer.from_pretrained(str(model_dir))
-        return cls(model, tokenizer, config, device=device, max_length=max_length)
+        return cls(
+            model,
+            tokenizer,
+            config,
+            device=device,
+            max_length=max_length,
+            **kwargs,
+        )
 
     # ------------------------------------------------------------------
     # Text
     # ------------------------------------------------------------------
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def encode_texts(
         self,
         texts: Sequence[str],
@@ -76,6 +103,7 @@ class EmbeddingEncoder:
         truncate_dim: Optional[int] = None,
         batch_size: int = 32,
         normalize: bool = True,
+        sort_by_length: bool = True,
     ) -> torch.Tensor:
         if task:
             texts = [
@@ -84,10 +112,25 @@ class EmbeddingEncoder:
                 else format_target(text, task, title)
                 for text in texts
             ]
-        outputs = []
-        for start in range(0, len(texts), batch_size):
+        if not texts:
+            return torch.empty(0, truncate_dim or self.embedding_dim)
+
+        order = list(range(len(texts)))
+        if sort_by_length and batch_size > 1:
+            lengths = [
+                len(ids)
+                for ids in self.tokenizer(
+                    list(texts), add_special_tokens=True, truncation=False
+                )["input_ids"]
+            ]
+            order.sort(key=lambda i: lengths[i])
+
+        outputs: List[Optional[torch.Tensor]] = [None] * len(texts)
+        step = batch_size if batch_size > 0 else len(texts)
+        for start in range(0, len(order), step):
+            chunk = order[start : start + step]
             batch = self.tokenizer(
-                list(texts[start : start + batch_size]),
+                [texts[i] for i in chunk],
                 padding=True,
                 truncation=True,
                 max_length=self.max_length,
@@ -98,9 +141,13 @@ class EmbeddingEncoder:
                 attention_mask=batch["attention_mask"].to(self.device),
                 truncate_dim=truncate_dim,
                 normalize=normalize,
+                return_last_hidden_state=False,
+                vision_chunk_size=self.vision_chunk_size,
+                audio_chunk_size=self.audio_chunk_size,
             )["embeddings"]
-            outputs.append(embeddings.cpu())
-        return torch.cat(outputs, dim=0) if outputs else torch.empty(0, 768)
+            for local, original in enumerate(chunk):
+                outputs[original] = embeddings[local].cpu()
+        return torch.stack(outputs)  # type: ignore[arg-type]
 
     # ------------------------------------------------------------------
     # Media-only helpers
@@ -117,27 +164,37 @@ class EmbeddingEncoder:
         batch_size: int,
     ) -> torch.Tensor:
         placeholder = f"<|{kind}|>"
-        outputs = []
-        for start in range(0, len(items), batch_size):
-            chunk = list(items[start : start + batch_size])
-            text = " ".join([placeholder] * len(chunk))
-            sample = MultimodalSample(query=text, positive="")
-            if kind == "image":
-                sample.images = list(chunk)
-            elif kind == "audio":
-                sample.audio = list(chunk)
-            else:
-                sample.videos = list(chunk)
-            self.collator.query_task = task if as_query else None
-            self.collator.positive_task = None if as_query else task
-            batch = self.collator([sample])
+        outputs: List[torch.Tensor] = []
+        step = max(1, batch_size)
+        for start in range(0, len(items), step):
+            chunk = list(items[start : start + step])
+            samples = []
+            for item in chunk:
+                if as_query:
+                    sample = MultimodalSample(query=placeholder, positive="")
+                else:
+                    sample = MultimodalSample(query="", positive=placeholder)
+                if kind == "image":
+                    sample.images = [item]
+                elif kind == "audio":
+                    sample.audio = [item]
+                else:
+                    sample.videos = [item]
+                samples.append(sample)
+            batch = self.collator(
+                samples,
+                query_task=task if as_query else None,
+                positive_task=None if as_query else task,
+            )
             prefix = "query_" if as_query else "positive_"
             outputs.append(
                 self._forward_side(batch, prefix, truncate_dim, normalize).cpu()
             )
-        return torch.cat(outputs, dim=0) if outputs else torch.empty(0, 768)
+        if not outputs:
+            return torch.empty(0, truncate_dim or self.embedding_dim)
+        return torch.cat(outputs, dim=0)
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def encode_images(
         self,
         images: Sequence,
@@ -153,7 +210,7 @@ class EmbeddingEncoder:
             items, "image", task, as_query, truncate_dim, normalize, batch_size
         )
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def encode_audio(
         self,
         audio: Sequence,
@@ -175,7 +232,7 @@ class EmbeddingEncoder:
             items, "audio", task, as_query, truncate_dim, normalize, batch_size
         )
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def encode_videos(
         self,
         videos: Sequence[VideoItem],
@@ -189,11 +246,44 @@ class EmbeddingEncoder:
             videos, "video", task, as_query, truncate_dim, normalize, batch_size
         )
 
+    @torch.inference_mode()
+    def encode_video_frames(
+        self,
+        frames: Sequence,
+        timestamps: Optional[Sequence[int]] = None,
+        task: Optional[str] = None,
+        as_query: bool = True,
+        soft_tokens_per_frame: Optional[int] = None,
+        truncate_dim: Optional[int] = None,
+        normalize: bool = True,
+    ) -> torch.Tensor:
+        """Convenience wrapper for a single video represented by frames.
+
+        Frames are sampled at one frame per second by default; pass explicit
+        ``timestamps`` when the frames come from a non-1 fps source.
+        """
+
+        if timestamps is None:
+            timestamps = list(range(len(frames)))
+        video = prepare_video(
+            frames,
+            timestamps,
+            self.config,
+            soft_tokens_per_frame=soft_tokens_per_frame,
+        )
+        return self.encode_videos(
+            [video],
+            task=task,
+            as_query=as_query,
+            truncate_dim=truncate_dim,
+            normalize=normalize,
+        )
+
     # ------------------------------------------------------------------
     # Interleaved input
     # ------------------------------------------------------------------
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def encode_interleaved(
         self,
         text: str,
@@ -220,9 +310,11 @@ class EmbeddingEncoder:
             prepare_audio(clip, 16_000, self.config.audio_config) for clip in (audio or [])
         ]
         sample.videos = list(videos or [])
-        self.collator.query_task = task if as_query else None
-        self.collator.positive_task = None if as_query else task
-        batch = self.collator([sample])
+        batch = self.collator(
+            [sample],
+            query_task=task if as_query else None,
+            positive_task=None if as_query else task,
+        )
         prefix = "query_" if as_query else "positive_"
         return self._forward_side(batch, prefix, truncate_dim, normalize).cpu()
 
@@ -257,6 +349,9 @@ class EmbeddingEncoder:
             attention_mask=batch[prefix + "attention_mask"].to(self.device),
             truncate_dim=truncate_dim,
             normalize=normalize,
+            return_last_hidden_state=False,
+            vision_chunk_size=self.vision_chunk_size,
+            audio_chunk_size=self.audio_chunk_size,
             **kwargs,
         )["embeddings"]
 

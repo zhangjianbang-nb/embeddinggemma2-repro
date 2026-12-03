@@ -58,15 +58,34 @@ class EmbeddingGemma2Model(nn.Module):
         pixel_values: torch.Tensor,
         position_ids: torch.Tensor,
         num_items: Optional[Sequence[int]] = None,
+        chunk_size: Optional[int] = None,
     ) -> torch.Tensor:
-        """Return projected vision soft tokens, concatenated over items."""
+        """Return projected vision soft tokens, concatenated over items.
+
+        ``chunk_size`` bounds the number of images encoded in one vision-tower
+        call.  The tower is row-wise (images do not attend to each other), so
+        chunking is numerically identical and avoids the quadratic attention
+        matrix for large batches.
+        """
 
         if self.vision_tower is None:
             raise ValueError("model was built without a vision tower")
-        features, mask = self.vision_tower(pixel_values, position_ids)
-        features = self.embed_vision(features)
-        # features/mask are [B, L, D] / [B, L]; flatten before boolean indexing.
-        valid = features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
+        if chunk_size is None or chunk_size <= 0 or pixel_values.shape[0] <= chunk_size:
+            features, mask = self.vision_tower(pixel_values, position_ids)
+            features = self.embed_vision(features)
+            valid = features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
+        else:
+            pieces = []
+            for start in range(0, pixel_values.shape[0], chunk_size):
+                stop = min(start + chunk_size, pixel_values.shape[0])
+                features, mask = self.vision_tower(
+                    pixel_values[start:stop], position_ids[start:stop]
+                )
+                features = self.embed_vision(features)
+                pieces.append(
+                    features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
+                )
+            valid = torch.cat(pieces, dim=0)
         if num_items is not None:
             expected = sum(num_items)
             if valid.shape[0] != expected:
@@ -80,16 +99,37 @@ class EmbeddingGemma2Model(nn.Module):
         input_features: torch.Tensor,
         input_features_mask: Optional[torch.Tensor] = None,
         num_items: Optional[Sequence[int]] = None,
+        chunk_size: Optional[int] = None,
     ) -> torch.Tensor:
         if self.audio_tower is None:
             raise ValueError("model was built without an audio tower")
-        features, mask = self.audio_tower(input_features, input_features_mask)
-        features = self.embed_audio(features)
-        if mask is None:
-            valid = features.reshape(-1, features.shape[-1])
+        if chunk_size is None or chunk_size <= 0 or input_features.shape[0] <= chunk_size:
+            features, mask = self.audio_tower(input_features, input_features_mask)
+            features = self.embed_audio(features)
+            if mask is None:
+                valid = features.reshape(-1, features.shape[-1])
+            else:
+                valid = features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
         else:
-            # features/mask are [B, T, D] / [B, T]; flatten before indexing.
-            valid = features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
+            pieces = []
+            for start in range(0, input_features.shape[0], chunk_size):
+                stop = min(start + chunk_size, input_features.shape[0])
+                chunk_mask = (
+                    input_features_mask[start:stop]
+                    if input_features_mask is not None
+                    else None
+                )
+                features, mask = self.audio_tower(
+                    input_features[start:stop], chunk_mask
+                )
+                features = self.embed_audio(features)
+                if mask is None:
+                    pieces.append(features.reshape(-1, features.shape[-1]))
+                else:
+                    pieces.append(
+                        features.reshape(-1, features.shape[-1])[mask.reshape(-1).bool()]
+                    )
+            valid = torch.cat(pieces, dim=0)
         if num_items is not None and valid.shape[0] != sum(num_items):
             raise ValueError(
                 f"audio tokens ({valid.shape[0]}) != expected ({sum(num_items)})"
@@ -118,6 +158,9 @@ class EmbeddingGemma2Model(nn.Module):
         truncate_dim: Optional[int] = None,
         normalize: bool = True,
         return_dict: bool = True,
+        return_last_hidden_state: bool = True,
+        vision_chunk_size: Optional[int] = None,
+        audio_chunk_size: Optional[int] = None,
     ) -> Dict[str, torch.Tensor]:
         """Encode a batch and return pooled, optionally truncated embeddings.
 
@@ -145,7 +188,10 @@ class EmbeddingGemma2Model(nn.Module):
 
         if pixel_values is not None:
             image_features = self._vision_features(
-                pixel_values, image_position_ids, num_soft_tokens_per_image
+                pixel_values,
+                image_position_ids,
+                num_soft_tokens_per_image,
+                chunk_size=vision_chunk_size,
             )
             mask = image_mask.unsqueeze(-1).expand_as(inputs_embeds)
             if image_features.numel() != inputs_embeds[mask].numel():
@@ -160,7 +206,11 @@ class EmbeddingGemma2Model(nn.Module):
         if pixel_values_videos is not None:
             if num_frames_per_video is None:
                 raise ValueError("num_frames_per_video is required for videos")
-            video_features = self._vision_features(pixel_values_videos, video_position_ids)
+            video_features = self._vision_features(
+                pixel_values_videos,
+                video_position_ids,
+                chunk_size=vision_chunk_size,
+            )
             mask = video_mask.unsqueeze(-1).expand_as(inputs_embeds)
             if video_features.numel() != inputs_embeds[mask].numel():
                 raise ValueError(
@@ -173,7 +223,10 @@ class EmbeddingGemma2Model(nn.Module):
 
         if input_features is not None:
             audio_features = self._audio_features(
-                input_features, input_features_mask, num_soft_tokens_per_audio
+                input_features,
+                input_features_mask,
+                num_soft_tokens_per_audio,
+                chunk_size=audio_chunk_size,
             )
             mask = audio_mask.unsqueeze(-1).expand_as(inputs_embeds)
             if audio_features.numel() != inputs_embeds[mask].numel():
@@ -202,7 +255,10 @@ class EmbeddingGemma2Model(nn.Module):
 
         if not return_dict:
             return (pooled,)
-        return {"embeddings": pooled, "last_hidden_state": outputs["last_hidden_state"]}
+        result = {"embeddings": pooled}
+        if return_last_hidden_state:
+            result["last_hidden_state"] = outputs["last_hidden_state"]
+        return result
 
     # ------------------------------------------------------------------
     # Convenience
@@ -221,6 +277,28 @@ class EmbeddingGemma2Model(nn.Module):
         return self.forward(
             input_ids=input_ids, attention_mask=attention_mask, **kwargs
         )["embeddings"]
+
+    def set_attn_implementation(self, implementation: str) -> None:
+        """Switch text and vision attention between ``sdpa`` and ``eager``."""
+
+        for module in self.modules():
+            if hasattr(module, "attn_implementation"):
+                module.attn_implementation = implementation
+        self.config.text_config.attn_implementation = implementation
+        if self.config.vision_config is not None:
+            self.config.vision_config.attn_implementation = implementation
+
+    def enable_gradient_checkpointing(self, enabled: bool = True) -> None:
+        """Enable activation checkpointing in the text backbone."""
+
+        if hasattr(self.language_model, "gradient_checkpointing"):
+            self.language_model.gradient_checkpointing = enabled
+
+    def enable_inference_fusion(self, enabled: bool = True) -> None:
+        """Fuse Q/K/V and gate/up projections in the text backbone (eval only)."""
+
+        if hasattr(self.language_model, "enable_inference_fusion"):
+            self.language_model.enable_inference_fusion(enabled)
 
     def num_parameters(self, only_trainable: bool = False) -> int:
         params = self.parameters()

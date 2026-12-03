@@ -41,6 +41,21 @@ class TestTextModel(unittest.TestCase):
             out = self.model(input_ids=ids, attention_mask=mask, truncate_dim=8)
         self.assertEqual(out["embeddings"].shape, (1, 8))
 
+    def test_inference_fusion_matches_unfused(self):
+        ids = torch.randint(0, 200, (2, 7))
+        mask = torch.ones_like(ids)
+        with torch.no_grad():
+            plain = self.model(input_ids=ids, attention_mask=mask)["embeddings"]
+            self.model.enable_inference_fusion(True)
+            fused = self.model(input_ids=ids, attention_mask=mask)["embeddings"]
+        self.assertTrue(torch.allclose(plain, fused, atol=2e-5))
+        # Fusion caches weights, so a dtype move must invalidate the cache.
+        self.model.to(torch.float64)
+        self.model.enable_inference_fusion(True)
+        with torch.no_grad():
+            wide = self.model(input_ids=ids, attention_mask=mask)["embeddings"]
+        self.assertEqual(wide.dtype, torch.float64)
+
 
 class TestVisionAndAudio(unittest.TestCase):
     def setUp(self):

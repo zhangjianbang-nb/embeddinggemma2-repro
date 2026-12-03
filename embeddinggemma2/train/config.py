@@ -27,7 +27,7 @@ class TrainingConfig:
     max_steps: int = 1000
     min_lr_ratio: float = 0.1
     grad_clip: float = 1.0
-    dtype: str = "float32"  # "float32" or "bf16"
+    dtype: str = "float32"  # "float32", "bf16" or "fp16"
     dims: Tuple[int, ...] = (768, 512, 256, 128)
     weights: Dict[str, float] = field(default_factory=lambda: {"nce": 1.0})
     temperature: float = 0.05
@@ -41,6 +41,12 @@ class TrainingConfig:
     freeze_audio: bool = True
     use_teacher: bool = False
     max_length: int = 512
+    # Engineering options (not paper hyper-parameters).
+    distributed: bool = True
+    gradient_checkpointing: bool = False
+    compile: bool = False
+    eval_every: int = 0
+    save_optimizer: bool = True
 
 
 # Token budgets reported in Section 2.4.  Steps are derived from an assumed

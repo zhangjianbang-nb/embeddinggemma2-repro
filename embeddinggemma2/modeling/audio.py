@@ -439,9 +439,26 @@ def log_mel_spectrogram(
     # The reference uses a frame of length+1 and drops the extra sample for
     # the pre-emphasis path; with preemphasis=0 the extra sample is ignored.
     frames = waveform.unfold(0, frame_length + 1, hop_length)[:, :-1]
-    window = torch.hann_window(frame_length, periodic=True, device=waveform.device)
-    frames = frames * window
-    spectrum = torch.fft.rfft(frames, n=fft_length, dim=-1)
+
+    # The official feature extractor computes the window, STFT and mel
+    # projection in float64 on CPU.  Matching that precision keeps the log-mel
+    # front-end numerically aligned (the logarithm amplifies small FFT
+    # rounding differences near the mel floor).  Accelerators keep float32.
+    work_dtype = torch.float64 if waveform.device.type == "cpu" else torch.float32
+    window = (
+        0.5
+        - 0.5
+        * torch.cos(
+            2
+            * math.pi
+            * torch.arange(frame_length, dtype=torch.float64, device=waveform.device)
+            / frame_length
+        )
+    ).to(torch.float32)
+    # The reference multiplies the float32 frames by a float32 window, then
+    # promotes to float64 inside NumPy's FFT.
+    frames = frames.to(torch.float32) * window
+    spectrum = torch.fft.rfft(frames.to(work_dtype), n=fft_length, dim=-1)
     magnitude = spectrum.abs()
 
     if mel_filters is None:
@@ -454,9 +471,10 @@ def log_mel_spectrogram(
             norm=None,
             mel_scale="htk",
             device=waveform.device,
+            dtype=work_dtype,
         )
     mel = magnitude @ mel_filters.to(magnitude.dtype)
-    return torch.log(mel + config.mel_floor)
+    return torch.log(mel + config.mel_floor).to(torch.float32)
 
 
 def mel_filter_bank(
@@ -468,8 +486,13 @@ def mel_filter_bank(
     norm: Optional[str] = None,
     mel_scale: str = "htk",
     device=None,
+    dtype: torch.dtype = torch.float32,
 ) -> torch.Tensor:
-    """Build a triangular mel filterbank (HTK or Slaney scale)."""
+    """Build a triangular mel filterbank (HTK or Slaney scale).
+
+    The triangles are constructed in float64 (matching the official feature
+    extractor) and cast to ``dtype`` at the end.
+    """
 
     def hz_to_mel(f):
         return 2595.0 * math.log10(1.0 + f / 700.0) if mel_scale == "htk" else f / (200.0 / 3)
@@ -477,10 +500,14 @@ def mel_filter_bank(
     def mel_to_hz(m):
         return 700.0 * (10.0 ** (m / 2595.0) - 1.0) if mel_scale == "htk" else m * (200.0 / 3)
 
-    all_freqs = torch.linspace(0, sampling_rate // 2, num_frequency_bins, device=device)
+    all_freqs = torch.linspace(
+        0, sampling_rate // 2, num_frequency_bins, device=device, dtype=torch.float64
+    )
     m_min, m_max = hz_to_mel(min_frequency), hz_to_mel(max_frequency)
-    m_pts = torch.linspace(m_min, m_max, num_mel_filters + 2, device=device)
-    f_pts = torch.tensor([mel_to_hz(float(m)) for m in m_pts], device=device)
+    m_pts = torch.linspace(m_min, m_max, num_mel_filters + 2, device=device, dtype=torch.float64)
+    f_pts = torch.tensor(
+        [mel_to_hz(float(m)) for m in m_pts], device=device, dtype=torch.float64
+    )
     f_diff = f_pts[1:] - f_pts[:-1]
     slopes = f_pts[None, :] - all_freqs[:, None]
     down = -slopes[:, :-2] / f_diff[:-1]
@@ -489,4 +516,4 @@ def mel_filter_bank(
     if norm == "slaney":
         enorm = 2.0 / (f_pts[2 : num_mel_filters + 2] - f_pts[:num_mel_filters])
         filters = filters * enorm
-    return filters
+    return filters.to(dtype)

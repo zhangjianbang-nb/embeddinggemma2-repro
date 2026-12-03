@@ -25,6 +25,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, List, Optional
 
@@ -37,6 +38,10 @@ from .preprocess import prepare_audio, prepare_video, read_wav
 
 class EmbeddingRequestHandler(BaseHTTPRequestHandler):
     encoder: Optional[EmbeddingEncoder] = None
+    # A single eval-mode model is shared by all request threads.  PyTorch
+    # modules are read-only in eval mode, but accelerator streams and some
+    # attention kernels are not re-entrant; serialise forward passes.
+    inference_lock = threading.Lock()
 
     def log_message(self, fmt: str, *args) -> None:  # quieter default logging
         print(f"[server] {self.address_string()} {fmt % args}", flush=True)
@@ -65,67 +70,9 @@ class EmbeddingRequestHandler(BaseHTTPRequestHandler):
         try:
             body = self._body()
             route = self.path.split("?")[0]
-            if route == "/embed":
-                embeddings = self.encoder.encode_texts(
-                    body["texts"],
-                    task=body.get("task"),
-                    as_query=body.get("as_query", True),
-                    truncate_dim=body.get("dim"),
-                    batch_size=int(body.get("batch_size", 32)),
-                )
-            elif route == "/embed_image":
-                images = [Image.open(io.BytesIO(base64.b64decode(b))) for b in body["images"]]
-                if body.get("text"):
-                    embeddings = self.encoder.encode_interleaved(
-                        body["text"],
-                        images=images,
-                        task=body.get("task"),
-                        truncate_dim=body.get("dim"),
-                    )
-                else:
-                    embeddings = self.encoder.encode_images(
-                        images, task=body.get("task"), truncate_dim=body.get("dim")
-                    )
-            elif route == "/embed_audio":
-                clips = [read_wav(base64.b64decode(b)) for b in body["audio"]]
-                items = [
-                    prepare_audio(waveform, rate, self.encoder.config.audio_config)
-                    for waveform, rate in clips
-                ]
-                embeddings = self.encoder.encode_audio(
-                    items, task=body.get("task"), truncate_dim=body.get("dim")
-                )
-            elif route == "/embed_video":
-                frames = [
-                    Image.open(io.BytesIO(base64.b64decode(b))) for b in body["frames"]
-                ]
-                video = prepare_video(
-                    frames,
-                    body["timestamps"],
-                    self.encoder.config,
-                    soft_tokens_per_frame=body.get("soft_tokens"),
-                )
-                embeddings = self.encoder.encode_videos(
-                    [video], task=body.get("task"), truncate_dim=body.get("dim")
-                )
-            elif route == "/embed_interleaved":
-                images = [
-                    Image.open(io.BytesIO(base64.b64decode(b)))
-                    for b in body.get("images", [])
-                ]
-                audio = [read_wav(base64.b64decode(b)) for b in body.get("audio", [])]
-                items = [
-                    prepare_audio(waveform, rate, self.encoder.config.audio_config)
-                    for waveform, rate in audio
-                ]
-                embeddings = self.encoder.encode_interleaved(
-                    body["text"],
-                    images=images,
-                    audio=items,
-                    task=body.get("task"),
-                    truncate_dim=body.get("dim"),
-                )
-            else:
+            with self.inference_lock:
+                embeddings = self._dispatch(route, body)
+            if embeddings is None:
                 self._send({"error": "not found"}, 404)
                 return
             self._send(
@@ -138,6 +85,68 @@ class EmbeddingRequestHandler(BaseHTTPRequestHandler):
         except Exception as error:  # keep the server alive and report the cause
             self._send({"error": f"{type(error).__name__}: {error}"}, 400)
 
+    def _dispatch(self, route: str, body: Dict[str, Any]):
+        if route == "/embed":
+            return self.encoder.encode_texts(
+                body["texts"],
+                task=body.get("task"),
+                as_query=body.get("as_query", True),
+                truncate_dim=body.get("dim"),
+                batch_size=int(body.get("batch_size", 32)),
+            )
+        if route == "/embed_image":
+            images = [Image.open(io.BytesIO(base64.b64decode(b))) for b in body["images"]]
+            if body.get("text"):
+                return self.encoder.encode_interleaved(
+                    body["text"],
+                    images=images,
+                    task=body.get("task"),
+                    truncate_dim=body.get("dim"),
+                )
+            return self.encoder.encode_images(
+                images, task=body.get("task"), truncate_dim=body.get("dim")
+            )
+        if route == "/embed_audio":
+            clips = [read_wav(base64.b64decode(b)) for b in body["audio"]]
+            items = [
+                prepare_audio(waveform, rate, self.encoder.config.audio_config)
+                for waveform, rate in clips
+            ]
+            return self.encoder.encode_audio(
+                items, task=body.get("task"), truncate_dim=body.get("dim")
+            )
+        if route == "/embed_video":
+            frames = [
+                Image.open(io.BytesIO(base64.b64decode(b))) for b in body["frames"]
+            ]
+            video = prepare_video(
+                frames,
+                body["timestamps"],
+                self.encoder.config,
+                soft_tokens_per_frame=body.get("soft_tokens"),
+            )
+            return self.encoder.encode_videos(
+                [video], task=body.get("task"), truncate_dim=body.get("dim")
+            )
+        if route == "/embed_interleaved":
+            images = [
+                Image.open(io.BytesIO(base64.b64decode(b)))
+                for b in body.get("images", [])
+            ]
+            audio = [read_wav(base64.b64decode(b)) for b in body.get("audio", [])]
+            items = [
+                prepare_audio(waveform, rate, self.encoder.config.audio_config)
+                for waveform, rate in audio
+            ]
+            return self.encoder.encode_interleaved(
+                body["text"],
+                images=images,
+                audio=items,
+                task=body.get("task"),
+                truncate_dim=body.get("dim"),
+            )
+        return None
+
     @classmethod
     def factory(cls, encoder: EmbeddingEncoder):
         return type("BoundHandler", (cls,), {"encoder": encoder})
@@ -146,6 +155,7 @@ class EmbeddingRequestHandler(BaseHTTPRequestHandler):
 def serve(encoder: EmbeddingEncoder, host: str = "127.0.0.1", port: int = 8091) -> None:
     handler = EmbeddingRequestHandler.factory(encoder)
     server = ThreadingHTTPServer((host, port), handler)
+    server.daemon_threads = True
     print(f"serving EmbeddingGemma 2 on http://{host}:{port}", flush=True)
     server.serve_forever()
 

@@ -17,6 +17,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from ..config import VisionConfig
+from .attention import attention_forward, resolve_attention_backend
 from .norm import (
     ACT2FN,
     AxialRotaryEmbedding,
@@ -72,6 +73,7 @@ class VisionAttention(nn.Module):
         self.num_key_value_groups = self.num_heads // self.num_key_value_heads
         self.scaling = 1.0
         self.attention_dropout = config.attention_dropout
+        self.attn_implementation = config.attn_implementation
 
         self.q_proj = ClippableLinear(
             config.hidden_size,
@@ -126,17 +128,19 @@ class VisionAttention(nn.Module):
         value = self.v_proj(hidden_states).view(hidden_shape)
         value = self.v_norm(value).transpose(1, 2)
 
-        if self.num_key_value_groups > 1:
-            key = key.repeat_interleave(self.num_key_value_groups, dim=1)
-            value = value.repeat_interleave(self.num_key_value_groups, dim=1)
-
-        attn_weights = torch.matmul(query, key.transpose(2, 3)) * self.scaling
-        if attention_mask is not None:
-            attn_weights = attn_weights + attention_mask
-        attn_weights = F.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
-        attn_weights = F.dropout(attn_weights, p=self.attention_dropout, training=self.training)
-
-        attn_output = torch.matmul(attn_weights, value)
+        backend = resolve_attention_backend(self.attn_implementation, hidden_states.device)
+        attn_output = attention_forward(
+            query,
+            key,
+            value,
+            attention_mask=attention_mask,
+            dropout_p=self.attention_dropout if self.training else 0.0,
+            is_causal=False,
+            scale=self.scaling,
+            num_key_value_groups=self.num_key_value_groups,
+            backend=backend,
+            training=self.training,
+        )
         attn_output = attn_output.transpose(1, 2).reshape(batch, seq_len, -1).contiguous()
         return self.o_proj(attn_output)
 
@@ -289,14 +293,21 @@ class VisionModel(nn.Module):
 
         inputs_embeds = self.patch_embedder(pixel_values, pixel_position_ids, padding_positions)
 
-        # Additive mask over patch keys: True = valid.
+        # Additive mask over patch keys: True = valid.  Keep it ``None`` when
+        # every patch is valid so SDPA can take its no-mask fast path (this is
+        # also what the reference vision tower does).
         valid = ~padding_positions
-        attn_mask = torch.zeros(
-            (pixel_values.shape[0], 1, pixel_values.shape[1], pixel_values.shape[1]),
-            dtype=inputs_embeds.dtype,
-            device=inputs_embeds.device,
-        )
-        attn_mask = attn_mask.masked_fill(~valid[:, None, None, :], torch.finfo(inputs_embeds.dtype).min)
+        if valid.all():
+            attn_mask = None
+        else:
+            attn_mask = torch.zeros(
+                (pixel_values.shape[0], 1, pixel_values.shape[1], pixel_values.shape[1]),
+                dtype=inputs_embeds.dtype,
+                device=inputs_embeds.device,
+            )
+            attn_mask = attn_mask.masked_fill(
+                ~valid[:, None, None, :], torch.finfo(inputs_embeds.dtype).min
+            )
 
         cos, sin = self.rotary_emb(inputs_embeds, pixel_position_ids)
 

@@ -48,6 +48,9 @@ class TextConfig:
     max_position_embeddings: int = 8_192
     attention_dropout: float = 0.0
     attention_bias: bool = False
+    # ``sdpa`` matches the reference checkpoint's kernel choice; ``eager`` is
+    # the portable reference path used by the unit tests on unusual backends.
+    attn_implementation: str = "sdpa"
     pad_token_id: int = 0
     bos_token_id: int = 2
     eos_token_id: int = 1
@@ -98,6 +101,8 @@ class TextConfig:
     def from_dict(cls, data: Dict[str, Any]) -> "TextConfig":
         known = {f.name for f in cls.__dataclass_fields__.values()}  # type: ignore[attr-defined]
         kwargs = {k: v for k, v in data.items() if k in known}
+        if "_attn_implementation" in data and "attn_implementation" not in data:
+            kwargs["attn_implementation"] = data["_attn_implementation"]
         # The public config stores RoPE parameters as a nested dict.
         rope = data.get("rope_parameters") or {}
         if "sliding_attention" in rope:
@@ -140,6 +145,7 @@ class VisionConfig:
     rope_theta: float = 100.0
     attention_dropout: float = 0.0
     attention_bias: bool = False
+    attn_implementation: str = "sdpa"
     standardize: bool = False
     use_clipped_linears: bool = False
     max_position_embeddings: int = 131_072
@@ -154,7 +160,10 @@ class VisionConfig:
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "VisionConfig":
         known = {f.name for f in cls.__dataclass_fields__.values()}  # type: ignore[attr-defined]
-        return cls(**{k: v for k, v in data.items() if k in known})
+        kwargs = {k: v for k, v in data.items() if k in known}
+        if "_attn_implementation" in data and "attn_implementation" not in data:
+            kwargs["attn_implementation"] = data["_attn_implementation"]
+        return cls(**kwargs)
 
 
 # ---------------------------------------------------------------------------

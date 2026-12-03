@@ -4,7 +4,7 @@ An independent, from-scratch PyTorch reproduction of **EmbeddingGemma 2: Unified
 
 This repository is **not** the official implementation. It re-implements the architecture, multimodal input pipeline, training objectives, distillation utilities, quantization schemes, inference API and HTTP server described in the paper and the public [`google/embeddinggemma-2`](https://huggingface.co/google/embeddinggemma-2) checkpoint.
 
-> **中文简介**：本仓库是对 EmbeddingGemma 2 论文与公开 checkpoint 的独立 PyTorch 复现，包含文本/图像/音频/视频统一嵌入、24 层双向文本骨干、ViT 视觉塔、USM/Conformer 音频塔、MRL 维度截断、三阶段训练课程、蒸馏、QAT/PTQ 量化、检索评估和一个零依赖 HTTP 服务。代码严格加载官方 `model.safetensors`（missing/unexpected 均为 0），51 个单元测试通过，并在真实 checkpoint 上完成了文本与图文音混合前向冒烟验证。仓库**不是**官方代码，也未复现论文的大规模预训练与 benchmark 数字。
+> **中文简介**：本仓库是对 EmbeddingGemma 2 论文与公开 checkpoint 的独立 PyTorch 复现，包含文本/图像/音频/视频统一嵌入、24 层双向文本骨干、ViT 视觉塔、USM/Conformer 音频塔、MRL 维度截断、三阶段训练课程、蒸馏、QAT/PTQ 量化、检索评估和一个零依赖 HTTP 服务。代码严格加载官方 `model.safetensors`（missing/unexpected 均为 0）；与官方 `transformers` 实现逐层对齐 11/11 通过（文本 24 层、视觉 16 层、音频 12 层最大误差均为 0.0）；54 个单元测试、23/23 小数据验证通过；训练侧提供 DDP 全局负样本、梯度累积、断点续训和真实数据冒烟。仓库**不是**官方代码，也未复现论文的大规模预训练与 benchmark 数字。
 
 ---
 
@@ -13,13 +13,19 @@ This repository is **not** the official implementation. It re-implements the arc
 | Check | Result |
 |---|---|
 | Strict load of official `model.safetensors` | `missing_keys: []`, `unexpected_keys: []` |
-| Unit tests | **51 passed** (`unittest`, 2.1 s) |
+| Numerical parity with official `transformers` | **11/11 cases**, text/vision/audio towers all `0.0` max abs; log-mel frontend `4.77e-7` |
+| Unit tests | **54 passed** (`unittest`, 1.66 s) |
+| Small-data validation | **23/23 checks** (text/image/audio/video/MRL/quantization/training) |
 | Text forward (real checkpoint) | `(1, 768)`, L2 norm `1.0`, finite |
 | Image + audio interleaved forward (real checkpoint) | `(1, 768)`, L2 norm `1.0`, finite |
+| DDP smoke (2 processes, gloo) | both ranks loss `3.9333`, only rank 0 writes the checkpoint |
+| Real-data training smoke (all-nli) | 12 steps, loss `0.5265 → 0.0137`; Recall@1 `0.8359 → 0.8125` (base model already strong) |
 | Parameter count | **744,371,488** (text 271.0M / vision 167.4M / audio 304.8M / adapters 1.18M) |
 | Benchmark numbers reproduced | **No** — see [Known gaps](#known-gaps) |
 
-Detailed commands and outputs are in [`docs/verification.md`](docs/verification.md).
+Detailed commands and outputs are in [`docs/verification.md`](docs/verification.md),
+[`docs/hf_parity.md`](docs/hf_parity.md), [`docs/paper_traceability.md`](docs/paper_traceability.md)
+and [`validation/report.md`](validation/report.md).
 
 ---
 
@@ -60,6 +66,7 @@ embeddinggemma2/
   data/
     samples.py               # TextSample / ImageItem / AudioItem / VideoItem
     collator.py              # text and multimodal collators
+    pairs.py                 # query/positive/hard-negative JSONL dataset
     jsonl.py                 # JSONL dataset
     synthetic.py             # deterministic smoke datasets
   losses.py                  # NCE, listwise, hinge, spread-out, distillation, MRL
@@ -67,24 +74,37 @@ embeddinggemma2/
   prompts.py                 # task instruction prefixes (Appendix A)
   inference/
     preprocess.py            # image grid, log-mel audio, WAV reader, video sampling
-    encoder.py               # EmbeddingEncoder API
+    encoder.py               # EmbeddingEncoder API (batching, fusion, chunking)
     server.py                # stdlib HTTP server
   train/
     config.py                # three-stage curriculum and token budgets
-    trainer.py               # training loop
+    trainer.py               # DDP/accumulation/autocast/checkpoint training loop
+    distributed.py           # DDP wrap + gradient-preserving all-gather
     optim.py                 # AdamW groups, cosine schedule with warmup
     qat.py                   # QAT tail-patch stage
     checkpoint.py            # resumable checkpoints
     merge.py                 # checkpoint averaging / weighted merging
   quantization/
-    core.py                  # Q4_0 / Q4_C packing, fake quantization
-    modules.py               # QATLinear / QuantizedLinear
+    core.py                  # Q4_0 / Q4_C / int8 packing, fake quantization
+    modules.py               # QATLinear / chunked QuantizedLinear / int8 GEMM
     audio.py                 # mixed-bit audio assignment
     api.py                   # QAT prepare, PTQ convert, export, memory estimate
   eval/
     retrieval.py             # Recall@k, MRR, NDCG, mAP
-tests/                       # 51 unittest cases (tiny models + real-config checks)
+tests/                       # 54 unittest cases (tiny models + real-config checks)
+scripts/
+  align_hf.py                # layer-by-layer numerical parity with transformers
+  train_allnli.py            # real all-nli training/eval smoke test
+  quant_benchmark.py         # quantized vs float latency/error/memory
+  bench_encoder.py           # float vs fused vs quantized encoder benchmark
+  ddp_smoke.py               # two-process gloo DDP smoke test
+  prepare_allnli.py          # download/convert ModelScope all-nli parquet
+data/allnli/pairs.jsonl      # 512 train / 128 test real NLI pairs
+validation/run_validation.py # small-data behavioural validation suite
+validation/report.md         # 23/23 PASS report
 docs/verification.md         # exact verification commands and outputs
+docs/hf_parity.md            # 11/11 numerical parity report
+docs/paper_traceability.md   # paper section/equation → code → test → evidence
 ```
 
 ---
@@ -250,6 +270,15 @@ The paper's three-stage curriculum is encoded in `embeddinggemma2.train.STAGES`:
 
 `stage_config("text_pretrain", ...)` returns a preset. The token budgets are metadata from the paper; this repository does not include the paper's training data or compute.
 
+Engineering features beyond the paper's recipe:
+
+- **DDP with global in-batch negatives.** Embeddings and duplicate keys are gathered across ranks with a gradient-preserving all-gather, so the loss sees the global batch. `find_unused_parameters=True` is required because text-only batches skip the media towers.
+- **Gradient accumulation.** A partial accumulation window at the end of an epoch is rescaled to the target number of micro-steps instead of being dropped; non-finite gradients skip the optimizer step.
+- **Checkpoint/resume.** Atomic `model.safetensors` + `training_state.pt` with optimizer, scheduler, scaler and RNG state; compiled-model prefixes are stripped on save.
+- **Freezing and memory.** `freeze_vision` / `freeze_audio`, gradient checkpointing and `torch.compile` are switches on `TrainingConfig`.
+- **Real-data smoke test.** `scripts/train_allnli.py` fine-tunes the official checkpoint on 512 real all-nli pairs and evaluates Recall@1 before/after. In the latest run: 12 steps in 27 s, loss `0.5265 → 0.0137`, Recall@1 `0.8359 → 0.8125` (the base model is already strong; this is not a quality claim).
+- **DDP smoke test.** `scripts/ddp_smoke.py` runs two gloo processes; both ranks report loss `3.9333` and only rank 0 writes files.
+
 ### 6. Quantization
 
 ```python
@@ -269,6 +298,91 @@ Implemented schemes:
 - **Mixed-bit audio** — 8/4/2-bit weights for the early/middle/late thirds by default; override with `audio_bits`.
 - **QAT tail** — fake-quantization wrappers plus a short distillation tail before conversion.
 
+Operator details:
+
+- **Chunked dequantization.** `QuantizedLinear` dequantizes the weight one row-chunk at a time (default 16 MB), so the full float weight is never materialised.
+- **True int8 GEMM.** For int8/w8a8 with 8-bit activations, the layer uses `torch._int_mm` on CPU/CUDA/MPS with exact int32 accumulation, then applies per-token/per-channel scales.
+- **Packed memory.** `packed_bytes()` counts only stored codes/scales, excluding the optional transposed cache.
+
+Latest `scripts/quant_benchmark.py --device mps` (batch 32/512, 2048×512 projection):
+
+| scheme | rel err | max err | ms | packed MB | compression |
+|---|---:|---:|---:|---:|---:|
+| q4_0 | 0.0650 | 0.1547 | 0.74 | 0.57 | 7.01× |
+| q4_c | 0.0713 | 0.2175 | 0.27 | 1.01 | 3.95× |
+| int8 | 0.0039 | 0.0105 | 0.18 | 1.01 | 3.95× |
+| w8a8 | 0.0083 | 0.0219 | 0.07 | 1.01 | 3.95× |
+| float32 | 0.0 | 0.0 | 0.06 | 4.00 | 1.00× |
+
+On this Mac's MPS, float32 GEMM is faster than the chunked quantized path for these small projection shapes; the quantized path's benefit is memory compression, not latency. Int8 `torch._int_mm` is the fast path where available.
+
+### 7. Numerical parity with the official implementation
+
+`scripts/align_hf.py` loads the same checkpoint twice — once through
+`transformers.AutoModel` and once through this repository — and compares the
+final outputs and **every transformer layer**:
+
+```bash
+python scripts/align_hf.py --device cpu
+```
+
+Latest result: **11/11 cases passed**.
+
+| case | shape | max abs | cosine |
+|---|---|---:|---:|
+| text last hidden state (24 layers) | 3×12×768 | 0.0 | 1.0 |
+| text mean-pooled / normalized | 3×768 | 0.0 | 1.0 |
+| vision soft tokens (16 layers) | 256×512 | 0.0 | 1.0 |
+| image-in-text hidden state (24 layers) | 1×264×768 | 0.0 | 1.0 |
+| audio last hidden state (12 layers) | 1×25×1536 | 0.0 | 1.0 |
+| audio projected soft tokens | 25×512 | 0.0 | 1.0 |
+| audio log-mel frontend | 99×128 | 4.77e-7 | 1.0 |
+
+Reports: [`docs/hf_parity.md`](docs/hf_parity.md) and
+[`docs/hf_parity.json`](docs/hf_parity.json). Per-layer details are in the JSON.
+
+### 8. Small-data validation
+
+`validation/run_validation.py` exercises the paper's design on real and
+synthetic inputs with the official checkpoint:
+
+```bash
+python validation/run_validation.py
+```
+
+Latest result: **23/23 checks passed**.
+
+| suite | metric | value |
+|---|---|---:|
+| text retrieval (128 real NLI pairs) | Recall@1 / MRR@10 | 0.8359 / 0.9121 |
+| MRL | Recall@1 768/512/256/128 | 0.8359 / 0.8359 / 0.8594 / 0.8203 |
+| image↔text | Recall@1 both directions | 0.875 / 0.875 |
+| audio↔text (macOS `say` spoken digits) | Recall@1 | 1.0 |
+| video order | forward−reverse distance / margin | 0.0539 / 0.000223 |
+| interleaved | match-vs-mismatch cosine | 0.9386 |
+| batch invariance / chunked media | max abs diff | 0.0 / 0.0 |
+| quantization | q4_0 / q4_c / int8 / w8a8 cosine | 0.9929 / 0.9785 / 0.9999 / 0.9996 |
+| training pipeline | finite loss + checkpoint | PASS |
+
+Report: [`validation/report.md`](validation/report.md). The video-order margin
+is positive but small; it is a smoke-level ordering check, not a video
+retrieval benchmark.
+
+### 9. Encoder benchmark
+
+`scripts/bench_encoder.py` compares float, fused and quantized text encoding on
+the 128-pair validation set:
+
+| variant | seconds | speedup | cosine to float | Recall@1 |
+|---|---:|---:|---:|---:|
+| float32 | 0.421 | 1.00× | 1.0 | 0.8281 |
+| fused QKV/gate-up | 0.227 | 1.85× | 1.0 | 0.8281 |
+| q4_0 backbone | 0.592 | 0.71× | 0.9900 | 0.8125 |
+
+Fusion is a clear win; the chunked q4_0 path is slower on this MPS setup but
+reduces memory. On CUDA, the int8 `torch._int_mm` path is the intended fast
+path.
+
 ---
 
 ## Tests
@@ -283,7 +397,7 @@ python -m unittest discover -s . -p 'test_*.py' -t . -v
 Expected result with the official checkpoint available:
 
 ```text
-Ran 51 tests in 2.084s
+Ran 54 tests in 1.656s
 
 OK
 ```
@@ -308,7 +422,10 @@ This is an architecture/algorithm reproduction, not a claim of paper-level resul
 - **Teacher substitution.** The paper distills from Gemini Embedding 2. That teacher is not public. The code provides `HFTextTeacher`, `OpenAICompatibleTeacher`, `LocalModelTeacher` and `MockTeacher` as substitutes; the paper's exact teacher targets cannot be recreated from the public release alone.
 - **Undisclosed hyper-parameters.** The paper does not publish every optimizer detail, temperature or hinge margin. Defaults in `TrainingConfig` and `losses.py` are documented reproduction choices, not official values.
 - **Simplified media frontends.** Audio accepts 16-bit PCM WAV at 16 kHz (resampled linearly if needed); video sampling defaults to 1 fps and at most 32 frames. The official processor may use additional normalization, clipping and codec paths.
-- **Quantization is a reference implementation.** The packing and fake-quantization code is tested numerically on tiny models, but on-device latency, kernel support and accuracy after quantization are not benchmarked.
+- **Quantization is a reference implementation with small-scale benchmarks.** Packing/fake-quantization are unit-tested; `scripts/quant_benchmark.py` and `scripts/bench_encoder.py` measure latency/error/memory on this Mac's MPS, but on-device Pixel latency, kernel support and paper-level accuracy are not reproduced.
+- **DDP was validated on CPU/gloo with two processes.** NCCL multi-GPU behaviour is implemented but was not exercised on this machine.
+- **Small-data validation is behavioural, not a benchmark.** Text/image/audio/video/MRL checks use 128 pairs or a handful of synthetic items; they verify the design paths, not MTEB/MIEB/MMEB quality. The video-order margin is positive but small (`0.000223`).
+- **Real-data training is a smoke test.** 12 steps on 512 all-nli pairs lower the training loss but slightly lower Recall@1 (`0.8359 → 0.8125`); the base checkpoint is already strong and the run is too short to demonstrate a quality gain.
 - **HTTP server is a demo.** It uses `ThreadingHTTPServer` and JSON/base64 payloads; it is not intended for production throughput or security.
 - **License.** No license file is declared for this independent reproduction. The official model weights and paper are released under Apache-2.0; review the official model card before redistributing weights or using the code commercially.
 

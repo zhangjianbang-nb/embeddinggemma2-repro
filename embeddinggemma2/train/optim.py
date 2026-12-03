@@ -53,6 +53,18 @@ class CosineWithWarmup:
         cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
         return self.min_lr_ratio + (1.0 - self.min_lr_ratio) * cosine
 
+    def state_dict(self) -> dict:
+        return {
+            "warmup_steps": self.warmup_steps,
+            "total_steps": self.total_steps,
+            "min_lr_ratio": self.min_lr_ratio,
+        }
+
+    def load_state_dict(self, state: dict) -> None:
+        self.warmup_steps = int(state.get("warmup_steps", self.warmup_steps))
+        self.total_steps = int(state.get("total_steps", self.total_steps))
+        self.min_lr_ratio = float(state.get("min_lr_ratio", self.min_lr_ratio))
+
 
 def clip_grad_norm(model: nn.Module, max_norm: float) -> float:
     """Clip gradients and return the pre-clip total norm."""

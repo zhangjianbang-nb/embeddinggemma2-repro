@@ -14,13 +14,13 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from ..config import TextConfig
+from .attention import attention_forward, resolve_attention_backend
 from .norm import (
     ACT2FN,
     RMSNorm,
     RotaryEmbedding,
     apply_rotary_pos_emb,
     build_bidirectional_mask,
-    repeat_kv,
 )
 
 
@@ -97,8 +97,30 @@ class PLEBlock(nn.Module):
         return residual + hidden_states
 
 
+def _effective_weight(module: nn.Module) -> Optional[torch.Tensor]:
+    """Return the weight a module would use in a forward pass.
+
+    Quantized modules expose a dequantized (or fake-quantized) weight; plain
+    ``nn.Linear`` exposes ``.weight``.  Fusion falls back to separate matmuls
+    when a weight cannot be materialised.
+    """
+
+    if hasattr(module, "quantized_weight"):
+        return module.quantized_weight().detach()
+    if hasattr(module, "dequantized_weight"):
+        return module.dequantized_weight().detach()
+    return getattr(module, "weight", None)
+
+
 class TextMLP(nn.Module):
-    """Gated FFN with GELU (Gemma 4 style)."""
+    """Gated FFN with GELU (Gemma 4 style).
+
+    Inference can fuse ``gate_proj`` and ``up_proj`` into one GEMM: the two
+    matrices share the same input, so concatenating their weights halves the
+    launch count and improves arithmetic intensity.  Fusion is disabled while
+    training (it caches a detached weight copy) and is numerically equivalent
+    up to GEMM reduction order.
+    """
 
     def __init__(self, config: TextConfig):
         super().__init__()
@@ -106,8 +128,29 @@ class TextMLP(nn.Module):
         self.up_proj = nn.Linear(config.hidden_size, config.intermediate_size, bias=False)
         self.down_proj = nn.Linear(config.intermediate_size, config.hidden_size, bias=False)
         self.act_fn = ACT2FN[config.hidden_activation]
+        self.fuse_gate_up = False
+        self._gate_up_cache: Optional[torch.Tensor] = None
+
+    def _apply(self, fn, recurse=True):
+        self._gate_up_cache = None
+        return super()._apply(fn, recurse)
+
+    def _gate_up_weight(self) -> Optional[torch.Tensor]:
+        if self._gate_up_cache is None:
+            gate = _effective_weight(self.gate_proj)
+            up = _effective_weight(self.up_proj)
+            if gate is None or up is None:
+                return None
+            self._gate_up_cache = torch.cat([gate, up], dim=0)
+        return self._gate_up_cache
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.fuse_gate_up and not self.training:
+            weight = self._gate_up_weight()
+            if weight is not None:
+                fused = F.linear(x, weight.to(x.dtype))
+                gate, up = fused.chunk(2, dim=-1)
+                return self.down_proj(self.act_fn(gate) * up)
         return self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
 
 
@@ -131,6 +174,7 @@ class TextAttention(nn.Module):
         self.num_key_value_groups = config.num_attention_heads // self.num_key_value_heads
         self.scaling = 1.0
         self.attention_dropout = config.attention_dropout
+        self.attn_implementation = config.attn_implementation
 
         self.q_proj = nn.Linear(
             config.hidden_size, config.num_attention_heads * self.head_dim, bias=config.attention_bias
@@ -149,6 +193,46 @@ class TextAttention(nn.Module):
         self.k_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps)
         # No learnable scale: matches the checkpoint (no v_norm.weight entry).
         self.v_norm = RMSNorm(self.head_dim, eps=config.rms_norm_eps, with_scale=False)
+        # Inference fusion of Q/K/V into a single GEMM (opt-in, eval only).
+        self.fuse_qkv = False
+        self._qkv_cache: Optional[tuple] = None
+
+    def _apply(self, fn, recurse=True):
+        self._qkv_cache = None
+        return super()._apply(fn, recurse)
+
+    def _project_qkv(self, hidden_states: torch.Tensor):
+        if not (self.fuse_qkv and not self.training):
+            return (
+                self.q_proj(hidden_states),
+                self.k_proj(hidden_states),
+                self.v_proj(hidden_states),
+            )
+        if self._qkv_cache is None:
+            weights = [
+                _effective_weight(module)
+                for module in (self.q_proj, self.k_proj, self.v_proj)
+            ]
+            if any(weight is None for weight in weights):
+                return (
+                    self.q_proj(hidden_states),
+                    self.k_proj(hidden_states),
+                    self.v_proj(hidden_states),
+                )
+            weight = torch.cat(weights, dim=0)
+            biases = [getattr(module, "bias", None) for module in (self.q_proj, self.k_proj, self.v_proj)]
+            bias = None
+            if any(b is not None for b in biases):
+                bias = torch.cat(
+                    [b if b is not None else torch.zeros_like(weights[0][0]) for b in biases]
+                )
+            self._qkv_cache = (weight, bias)
+        weight, bias = self._qkv_cache
+        fused = F.linear(hidden_states, weight.to(hidden_states.dtype),
+                         bias.to(hidden_states.dtype) if bias is not None else None)
+        q_out = self.config.num_attention_heads * self.head_dim
+        kv_out = self.num_key_value_heads * self.head_dim
+        return fused.split([q_out, kv_out, kv_out], dim=-1)
 
     def forward(
         self,
@@ -160,9 +244,10 @@ class TextAttention(nn.Module):
         batch, seq_len, _ = hidden_states.shape
         hidden_shape = (batch, seq_len, -1, self.head_dim)
 
-        query = self.q_proj(hidden_states).view(hidden_shape).transpose(1, 2)
-        key = self.k_proj(hidden_states).view(hidden_shape).transpose(1, 2)
-        value = self.v_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+        query, key, value = self._project_qkv(hidden_states)
+        query = query.view(hidden_shape).transpose(1, 2)
+        key = key.view(hidden_shape).transpose(1, 2)
+        value = value.view(hidden_shape).transpose(1, 2)
 
         query = self.q_norm(query)
         key = self.k_norm(key)
@@ -171,16 +256,19 @@ class TextAttention(nn.Module):
         if cos is not None and sin is not None:
             query, key = apply_rotary_pos_emb(query, key, cos, sin)
 
-        key = repeat_kv(key, self.num_key_value_groups)
-        value = repeat_kv(value, self.num_key_value_groups)
-
-        attn_weights = torch.matmul(query, key.transpose(2, 3)) * self.scaling
-        if attention_mask is not None:
-            attn_weights = attn_weights + attention_mask
-        attn_weights = F.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
-        attn_weights = F.dropout(attn_weights, p=self.attention_dropout, training=self.training)
-
-        attn_output = torch.matmul(attn_weights, value)
+        backend = resolve_attention_backend(self.attn_implementation, hidden_states.device)
+        attn_output = attention_forward(
+            query,
+            key,
+            value,
+            attention_mask=attention_mask,
+            dropout_p=self.attention_dropout if self.training else 0.0,
+            is_causal=False,
+            scale=self.scaling,
+            num_key_value_groups=self.num_key_value_groups,
+            backend=backend,
+            training=self.training,
+        )
         attn_output = attn_output.transpose(1, 2).reshape(batch, seq_len, -1).contiguous()
         return self.o_proj(attn_output)
 
@@ -246,6 +334,10 @@ class TextModel(nn.Module):
 
         self.rotary_local = RotaryEmbedding(config.head_dim, config.rope_theta_local)
         self.rotary_global = RotaryEmbedding(config.global_head_dim, config.rope_theta_global)
+        # Set by ``EmbeddingGemma2Model.enable_gradient_checkpointing``.  The
+        # checkpointed path trades compute for activation memory and is only
+        # active while training.
+        self.gradient_checkpointing = False
 
     def _position_embeddings(self, dtype: torch.dtype, position_ids: torch.Tensor):
         # RotaryEmbedding.forward takes (x, position_ids) and uses x.dtype for
@@ -287,18 +379,33 @@ class TextModel(nn.Module):
         )
 
         hidden_states = inputs_embeds
+        use_checkpoint = self.gradient_checkpointing and self.training
         for i, layer in enumerate(self.layers):
             if self.config.layer_types[i] == "full_attention":
                 mask, cos, sin = full_mask, global_cos, global_sin
             else:
                 mask, cos, sin = sliding_mask, local_cos, local_sin
-            hidden_states = layer(
-                hidden_states,
-                per_layer_inputs[:, :, i, :],
-                attention_mask=mask,
-                cos=cos,
-                sin=sin,
-            )
+            per_layer_input = per_layer_inputs[:, :, i, :]
+            if use_checkpoint:
+                from torch.utils.checkpoint import checkpoint
+
+                hidden_states = checkpoint(
+                    layer,
+                    hidden_states,
+                    per_layer_input,
+                    mask,
+                    cos,
+                    sin,
+                    use_reentrant=False,
+                )
+            else:
+                hidden_states = layer(
+                    hidden_states,
+                    per_layer_input,
+                    attention_mask=mask,
+                    cos=cos,
+                    sin=sin,
+                )
 
         hidden_states = self.norm(hidden_states)
         hidden_states = self.embedding_projection(hidden_states)
@@ -323,3 +430,12 @@ class TextModel(nn.Module):
         if normalize:
             pooled = F.normalize(pooled, p=2, dim=-1)
         return pooled
+
+    def enable_inference_fusion(self, enabled: bool = True) -> None:
+        """Fuse Q/K/V and gate/up GEMMs for eval-mode inference."""
+
+        for layer in self.layers:
+            layer.self_attn.fuse_qkv = enabled
+            layer.self_attn._qkv_cache = None
+            layer.mlp.fuse_gate_up = enabled
+            layer.mlp._gate_up_cache = None

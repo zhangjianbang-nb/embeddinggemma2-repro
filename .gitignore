@@ -20,3 +20,6 @@ checkpoints/
 
 .DS_Store
 .ipynb_checkpoints/
+
+# raw dataset download (regenerate with scripts/prepare_allnli.py)
+data/allnli/dev.parquet

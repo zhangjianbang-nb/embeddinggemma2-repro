@@ -1,0 +1,301 @@
+{
+  "passed": true,
+  "total": 23,
+  "failed": 0,
+  "suites": {
+    "text_retrieval": {
+      "metrics": {
+        "pairs": 128,
+        "recall@1": 0.8359375,
+        "mrr@10": 0.912109375
+      },
+      "checks": [
+        {
+          "suite": "text_retrieval",
+          "check": "recall@1",
+          "value": 0.8359375,
+          "op": ">=",
+          "threshold": 0.75,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "text_retrieval",
+          "check": "mrr@10",
+          "value": 0.912109375,
+          "op": ">=",
+          "threshold": 0.85,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "mrl": {
+      "metrics": {
+        "recall@1_768": 0.8359375,
+        "recall@1_512": 0.8359375,
+        "recall@1_256": 0.859375,
+        "recall@1_128": 0.8203125
+      },
+      "checks": [
+        {
+          "suite": "mrl",
+          "check": "recall@1_768",
+          "value": 0.8359375,
+          "op": ">=",
+          "threshold": 0.75,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "mrl",
+          "check": "recall@1_128",
+          "value": 0.8203125,
+          "op": ">=",
+          "threshold": 0.55,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "mrl",
+          "check": "768_minus_128",
+          "value": 0.015625,
+          "op": "<=",
+          "threshold": 0.25,
+          "passed": true,
+          "detail": "truncation to 128-d may cost at most 25 recall points"
+        }
+      ]
+    },
+    "image_text": {
+      "metrics": {
+        "image_to_text_recall@1": 0.875,
+        "text_to_image_recall@1": 0.875
+      },
+      "checks": [
+        {
+          "suite": "image_text",
+          "check": "image_to_text_recall@1",
+          "value": 0.875,
+          "op": ">=",
+          "threshold": 0.75,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "image_text",
+          "check": "text_to_image_recall@1",
+          "value": 0.875,
+          "op": ">=",
+          "threshold": 0.75,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "audio_text": {
+      "metrics": {
+        "source": "macOS say speech",
+        "audio_to_text_recall@1": 1.0
+      },
+      "checks": [
+        {
+          "suite": "audio_text",
+          "check": "audio_to_text_recall@1",
+          "value": 1.0,
+          "op": ">=",
+          "threshold": 0.5,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "video_order": {
+      "metrics": {
+        "correct_caption_similarity": 0.8054443597793579,
+        "swapped_caption_similarity": 0.8052209615707397,
+        "forward_reverse_embedding_distance": 0.05385272577404976
+      },
+      "checks": [
+        {
+          "suite": "video_order",
+          "check": "correct_minus_swapped",
+          "value": 0.00022339820861816406,
+          "op": ">",
+          "threshold": 0.0,
+          "passed": true,
+          "detail": "synthetic order signal is small but present"
+        },
+        {
+          "suite": "video_order",
+          "check": "embedding_distance",
+          "value": 0.05385272577404976,
+          "op": ">",
+          "threshold": 0.01,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "interleaved": {
+      "metrics": {
+        "match_vs_mismatch_cosine": 0.9385699033737183
+      },
+      "checks": [
+        {
+          "suite": "interleaved",
+          "check": "match_vs_mismatch_cosine",
+          "value": 0.9385699033737183,
+          "op": "<",
+          "threshold": 0.995,
+          "passed": true,
+          "detail": "the text part must move the embedding"
+        }
+      ]
+    },
+    "batch_invariance": {
+      "metrics": {
+        "max_abs_diff": 1.1920928955078125e-07
+      },
+      "checks": [
+        {
+          "suite": "batch_invariance",
+          "check": "max_abs_diff",
+          "value": 1.1920928955078125e-07,
+          "op": "<=",
+          "threshold": 0.0001,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "chunked_media": {
+      "metrics": {
+        "max_abs_diff": 0.0
+      },
+      "checks": [
+        {
+          "suite": "chunked_media",
+          "check": "max_abs_diff",
+          "value": 0.0,
+          "op": "<=",
+          "threshold": 1e-05,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "quantization": {
+      "metrics": {
+        "q4_0_cosine": 0.992912769317627,
+        "q4_0_recall@1": 0.875,
+        "q4_c_cosine": 0.9785386323928833,
+        "q4_c_recall@1": 0.84375,
+        "int8_cosine": 0.9999337196350098,
+        "int8_recall@1": 0.875,
+        "w8a8_cosine": 0.9995982050895691,
+        "w8a8_recall@1": 0.875
+      },
+      "checks": [
+        {
+          "suite": "quantization",
+          "check": "q4_0_cosine",
+          "value": 0.992912769317627,
+          "op": ">=",
+          "threshold": 0.95,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "q4_0_recall_drop",
+          "value": 0.0,
+          "op": "<=",
+          "threshold": 0.05,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "q4_c_cosine",
+          "value": 0.9785386323928833,
+          "op": ">=",
+          "threshold": 0.95,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "q4_c_recall_drop",
+          "value": 0.03125,
+          "op": "<=",
+          "threshold": 0.05,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "int8_cosine",
+          "value": 0.9999337196350098,
+          "op": ">=",
+          "threshold": 0.99,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "int8_recall_drop",
+          "value": 0.0,
+          "op": "<=",
+          "threshold": 0.05,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "w8a8_cosine",
+          "value": 0.9995982050895691,
+          "op": ">=",
+          "threshold": 0.99,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "quantization",
+          "check": "w8a8_recall_drop",
+          "value": 0.0,
+          "op": "<=",
+          "threshold": 0.05,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "training_pipeline": {
+      "metrics": {
+        "final_loss": 3.2051503658294678,
+        "checkpoint_files": "model.safetensors,training_state.pt"
+      },
+      "checks": [
+        {
+          "suite": "training_pipeline",
+          "check": "finite_loss",
+          "value": 1.0,
+          "op": ">=",
+          "threshold": 1.0,
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "suite": "training_pipeline",
+          "check": "checkpoint_written",
+          "value": 2.0,
+          "op": ">=",
+          "threshold": 2.0,
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    }
+  }
+}

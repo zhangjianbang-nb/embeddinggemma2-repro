@@ -1,0 +1,953 @@
+{
+  "created_at": "2026-12-03T11:54:51.935441+00:00",
+  "model_dir": "/Users/whu/workspace/models/embeddinggemma-2",
+  "device": "cpu",
+  "dtype": "float32",
+  "checkpoint_load": {
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "cases": {
+    "text_last_hidden_state": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        3,
+        12,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0000004768371582,
+      "layers": {
+        "num_layers": 24,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine": 0.9999995827674866,
+        "worst_layer": 0,
+        "per_layer": [
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 0.9999997019767761
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 0.9999999403953552
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000001192092896
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 0.9999998807907104
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000001192092896
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000001072883606
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000011920928955
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000007152557373
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000000238418579
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000001192092896
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000004768371582
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000007152557373
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000003576278687
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000005960464478
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 0.9999995827674866
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000022649765015
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000008344650269
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000007152557373
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000011920928955
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000003576278687
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000001192092896
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000009536743164
+          },
+          {
+            "shape": [
+              3,
+              12,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000001311302185
+          }
+        ]
+      }
+    },
+    "text_mean_pooled": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        3,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0
+    },
+    "text_normalized_embedding": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        3,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.000000238418579
+    },
+    "text_top_level_hidden_state": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        3,
+        12,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0000004768371582
+    },
+    "vision_soft_tokens": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        256,
+        512
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0000004768371582,
+      "layers": {
+        "num_layers": 16,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine": 1.0000871419906616,
+        "worst_layer": 0,
+        "per_layer": [
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000450849533081
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000530481338501
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0004584789276123
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0005029439926147
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0004868507385254
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0003539323806763
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000317096710205
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0003926753997803
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0005251169204712
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0005993843078613
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0006544589996338
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000537395477295
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0003663301467896
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0001848936080933
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0001267194747925
+          },
+          {
+            "shape": [
+              1,
+              2520,
+              768
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000871419906616
+          }
+        ]
+      }
+    },
+    "image_in_text_hidden_state": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        1,
+        264,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.000004529953003,
+      "layers": {
+        "num_layers": 24,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine": 1.0000007152557373,
+        "worst_layer": 0,
+        "per_layer": [
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000009536743164
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000011920928955
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000011920928955
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000007152557373
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000014305114746
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000020265579224
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000008463859558
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000078678131104
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000059604644775
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000001311302185
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000009536743164
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000072717666626
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000054836273193
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000007152557373
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000065565109253
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000029802322388
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000121593475342
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000015139579773
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000018835067749
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000013828277588
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000010371208191
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000010371208191
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000120401382446
+          },
+          {
+            "shape": [
+              1,
+              264,
+              512
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000457763671875
+          }
+        ]
+      }
+    },
+    "image_in_text_mean_pooled": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        1,
+        768
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999998807907104
+    },
+    "audio_last_hidden_state": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        1,
+        25,
+        1536
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0000004768371582,
+      "layers": {
+        "num_layers": 12,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "cosine": 1.0,
+        "worst_layer": 0,
+        "per_layer": [
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000001072883606
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000008344650269
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000030994415283
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000009536743164
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000040531158447
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000008344650269
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000028610229492
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.000001311302185
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000009536743164
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000005960464478
+          },
+          {
+            "shape": [
+              1,
+              25,
+              1024
+            ],
+            "max_abs": 0.0,
+            "mean_abs": 0.0,
+            "cosine": 1.0000001192092896
+          }
+        ]
+      }
+    },
+    "audio_output_mask": {
+      "reference": "transformers",
+      "tolerance_max_abs": 0.0,
+      "passed": true,
+      "shape": [
+        1,
+        25
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0
+    },
+    "audio_projected_soft_tokens": {
+      "reference": "transformers",
+      "tolerance_max_abs": 1e-05,
+      "passed": true,
+      "shape": [
+        25,
+        512
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 1.0
+    },
+    "audio_log_mel_frontend": {
+      "reference": "transformers",
+      "tolerance_max_abs": 0.001,
+      "passed": true,
+      "shape": [
+        99,
+        128
+      ],
+      "max_abs": 4.76837158203125e-07,
+      "mean_abs": 1.412447137028039e-08,
+      "cosine": 1.0
+    }
+  },
+  "summary": {
+    "num_cases": 11,
+    "num_passed": 11,
+    "num_failed": 0,
+    "failed_cases": [],
+    "worst_case": "audio_log_mel_frontend",
+    "worst_max_abs": 4.76837158203125e-07,
+    "all_passed": true
+  }
+}
