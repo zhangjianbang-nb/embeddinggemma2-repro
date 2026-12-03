@@ -266,7 +266,7 @@ Implemented schemes:
 - **Q4_0** — 4-bit weights with one FP16 scale per 32-weight block (llama.cpp style).
 - **Q4_C** — 4-bit weights with one FP16 scale per output channel.
 - **W8A8** — INT8 vision-tower weights and activations.
-- **Mixed-bit audio** — per-layer bit assignment with 8-bit boundary layers.
+- **Mixed-bit audio** — 8/4/2-bit weights for the early/middle/late thirds by default; override with `audio_bits`.
 - **QAT tail** — fake-quantization wrappers plus a short distillation tail before conversion.
 
 ---
